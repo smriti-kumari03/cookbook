@@ -16,7 +16,7 @@ class UserListView(FilterMixin, ListAPIView):
     serializer_class = CustomUserSerializer
     permission_classes = [IsAuthenticated]
     filter_fields = {
-        'search': ['username', 'email', 'first_name', 'last_name', 'about_me', 'job', 'location'],
+        'search': ['username', 'email', 'first_name', 'last_name'],
     }
 
 

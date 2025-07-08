@@ -57,11 +57,7 @@ INSTALLED_APPS = [
 
     # apps
     "customUser",
-    "posts",
-    "images",
-    "comments",
     'authentication',
-    "social",
 
     # Third-party apps
     "rest_framework",

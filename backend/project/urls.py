@@ -47,15 +47,6 @@ urlpatterns = [
 
     # auth
     path('backend/api/auth/', include('authentication.urls')),
-
-    # social
-    path('backend/api/social/', include('social.urls')),
-
-    # posts
-    path('backend/api/social/posts/', include('posts.urls')),
-
-    # comments
-    path('backend/api/social/comments/', include('comments.urls')),
 ]
 
 if settings.DEBUG:
