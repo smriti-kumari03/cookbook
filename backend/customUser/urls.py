@@ -1,4 +1,5 @@
 from django.urls import path
+
 from customUser.views import UserListView, UserMeGetPostUpdateDeleteView, UserGetPostUpdateDeleteSingleView
 
 urlpatterns = [

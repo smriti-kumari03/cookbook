@@ -36,7 +36,7 @@ ALLOWED_HOSTS = [
 CSRF_TRUSTED_ORIGINS = [
     'http://localhost:5173',
     'https://g2-cookbook.propulsion-learn.ch',
-    '167.99.248.53'
+    'https://167.99.248.53'
 ]
 
 CORS_ALLOW_ALL_ORIGINS = True
