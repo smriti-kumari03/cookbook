@@ -1,5 +1,5 @@
 stages:
-
+  - pull
   - build
   - lint
   - push
@@ -11,7 +11,11 @@ before_script:
   - chmod -R u+w .
   - find . -type d -name "__pycache__" -exec rm -rf {} +
 
-
+pull:
+  stage: pull
+  allow_failure: true
+  script:
+    - docker pull "$CI_REGISTRY_IMAGE:latest"
 
 build:
   stage: build
