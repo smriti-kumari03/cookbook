@@ -25,7 +25,7 @@ SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "hycx(-xb06k)ab1_==3z%u5-ljy%@a
 
 # SECURITY WARNING: don't run with debug turned on in production!
 # DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
-DEBUG=True
+DEBUG = True
 ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
