@@ -44,7 +44,7 @@ push latest:
 push master:
   stage: push
   only:
-    - master
+    - main
     - tags
   script:
     - SAFE_TAG="${CI_COMMIT_REF_NAME//\//-}"
@@ -62,6 +62,8 @@ cleanup:
 
 deploy:
   stage: deploy
+  only:
+    - main
   when: manual
   script:
     - docker compose -f docker-compose.deploy.yml pull
