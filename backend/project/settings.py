@@ -58,6 +58,10 @@ INSTALLED_APPS = [
     # apps
     "customUser",
     'authentication',
+    'ingredient',
+    'recipe',
+    'cookbook',
+    'category',
 
     # Third-party apps
     "rest_framework",
