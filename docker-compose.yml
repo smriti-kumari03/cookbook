@@ -1,23 +1,24 @@
 services:
   backend:
-    image: g2-cookbook:latest
+    image: registry.gitlab.propulsion-home.ch/full-stack/batch-32-may-2025/cookbook-and-recipe-ai-generator-app/group-2/cookbook:latest
     ports:
-      - '8000:8000' # Opens port 8000 on the container's side, sends data to port 8001 on local machine side
-    volumes:
-      - ./backend:/backend
+      - "8000:8000"
+    command: "sh /scripts/dev.sh"
     env_file:
       - ./envs/dev.env
-    command: "sh /scripts/dev.sh"
+    volumes:
+      - ./backend:/backend
     depends_on:
       - postgres
 
   postgres:
     image: postgres:latest
-    env_file:
-      - ./envs/dev.env #correct path
     ports:
-      - '5432:5432'
+      - "5432:5432"
+    env_file:
+      - ./envs/dev.env
     volumes:
-      - postgres_db:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
+
 volumes:
-  postgres_db:
+  postgres_data:

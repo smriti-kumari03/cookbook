@@ -1,19 +1,18 @@
 import random
 import string
 
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.mail import send_mail
 from rest_framework.generics import CreateAPIView
 from rest_framework.permissions import AllowAny
-from django.core.mail import send_mail
-from django.conf import settings
 from rest_framework.response import Response
-from django.contrib.auth import get_user_model
+from rest_framework_simplejwt.views import TokenObtainPairView
 
+from .models import CodeModel
 from .serializers import (RegistrationSerializer, RegistrationValidationSerializer,
                           PasswordResetSerializer, PasswordResetValidationSerializer,
                           MyTokenObtainPairSerializer)
-from .models import CodeModel
-
-from rest_framework_simplejwt.views import TokenObtainPairView
 
 CustomUser = get_user_model()
 
