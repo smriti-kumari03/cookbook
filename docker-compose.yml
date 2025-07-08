@@ -1,0 +1,38 @@
+x-postgres-environment: &postgres-environment
+  POSTGRES_DB:
+  POSTGRES_HOST:
+  POSTGRES_PORT:
+  POSTGRES_USER:
+  POSTGRES_PASSWORD:
+
+x-django-environment: &django-environment
+  DJANGO_DEBUG:
+  DJANGO_SECRET_KEY:
+
+services:
+  backend:
+    image: registry.gitlab.propulsion-home.ch/full-stack/batch-32-may-2025/cookbook-and-recipe-ai-generator-app/group-2/cookbook:latest
+    ports:
+      - "8000:8000"
+    command: "sh /scripts/dev.sh"
+    environment:
+      <<:
+        - *django-environment
+        - *postgres-environment
+    volumes:
+      - ./backend:/backend
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:latest
+    ports:
+      - "5432:5432"
+    environment:
+      <<:
+        - *postgres-environment
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
