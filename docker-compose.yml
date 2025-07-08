@@ -1,0 +1,23 @@
+services:
+  backend:
+    image: g2-cookbook:latest
+    ports:
+      - '8000:8000' # Opens port 8000 on the container's side, sends data to port 8001 on local machine side
+    volumes:
+      - ./backend:/backend
+    env_file:
+      - ./envs/dev.env
+    command: "sh /scripts/dev.sh"
+    depends_on:
+      - postgres
+
+  postgres:
+    image: postgres:latest
+    env_file:
+      - ./envs/dev.env #correct path
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_db:/var/lib/postgresql/data
+volumes:
+  postgres_db:

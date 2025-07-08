@@ -1,4 +1,4 @@
-name: g2-motion-backend
+name: g2-cookbook
 dependencies:
   - python==3.13.5
   - pip==25.1
