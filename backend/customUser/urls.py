@@ -1,5 +1,6 @@
-from customUser.views import UserListView, UserMeGetPostUpdateDeleteView, UserGetPostUpdateDeleteSingleView
 from django.urls import path
+
+from customUser.views import UserListView, UserMeGetPostUpdateDeleteView, UserGetPostUpdateDeleteSingleView
 
 urlpatterns = [
     path('', UserListView.as_view(), name='user-list'),

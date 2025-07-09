@@ -1,5 +1,6 @@
-from category.models import DietaryCategory, FoodStyle
 from rest_framework import serializers
+
+from category.models import DietaryCategory, FoodStyle
 
 
 class DietaryCategorySerializer(serializers.ModelSerializer):
