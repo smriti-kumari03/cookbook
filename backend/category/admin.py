@@ -1,5 +1,6 @@
-from category.models import DietaryCategory, FoodStyle
 from django.contrib import admin
+
+from category.models import DietaryCategory, FoodStyle
 
 
 @admin.register(DietaryCategory)

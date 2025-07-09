@@ -1,4 +1,5 @@
 from django.urls import path
+
 from ingredient.views import IngredientListCreateView, IngredientUpdateDeleteView
 
 urlpatterns = [
