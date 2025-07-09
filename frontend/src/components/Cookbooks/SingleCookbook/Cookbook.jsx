@@ -1,4 +1,4 @@
-import './Cookbook.scss'
+import './cookbook.scss'
 
 export default function Cookbook(){
 
