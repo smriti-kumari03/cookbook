@@ -1,0 +1,26 @@
+@use '../../sass/colors';
+
+.navbar{
+    background-image: url('../../assets/texture.jpg');
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    padding: 5px;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    .login{
+        background-color: aliceblue;
+        margin: 5px 15px;
+        border-radius: 25px;
+        padding: 10px 40px;
+        text-decoration: none;
+        font-weight: 700;
+        color: black;
+        border: none;
+        font-size: medium;
+        cursor: pointer;
+    }
+    
+}
