@@ -1,5 +1,6 @@
-from rest_framework import serializers
 from cookbook.models import Cookbook
+from rest_framework import serializers
+
 
 class CookbookSerializer(serializers.ModelSerializer):
     class Meta:
