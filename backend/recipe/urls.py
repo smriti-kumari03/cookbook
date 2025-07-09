@@ -1,4 +1,5 @@
 from django.urls import path
+
 from recipe.views import (
     RecipeListView,
     RecipeCreateView,

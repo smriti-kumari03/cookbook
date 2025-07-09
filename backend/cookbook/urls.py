@@ -1,4 +1,5 @@
 from django.urls import path
+
 from cookbook.views import (
     CookbookListView, CookbookCreateView, CookbookMeListView, CookbookDetailView
 )
