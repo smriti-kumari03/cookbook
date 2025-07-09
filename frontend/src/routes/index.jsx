@@ -14,23 +14,30 @@ import VerificationSection from '../components/AuthComp/VerificationSection.jsx'
  */
 
 import App from '../App.jsx'
+import AuthLayout from '../layouts/AuthLayout.jsx'
+import GeneralLayout from '../layouts/GeneralLayout.jsx'
+
 
 
 const PageRoutes = () => {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />}>
-          {/*
-          main public page
-          */}
-          <Route path="*" element={<NotFound />} />
+        <Route path="/" element={<GeneralLayout />}>
+          <Route path='' element={<App/>}/>
+          
+        </Route>
+        <Route path='/auth' element={<AuthLayout/>}>
+              {
+                /*login form*/
+              }
         </Route>
         <Route element={<ProtectedRoutes />}>
             {/*
             protected pages
             */}
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>
   )
