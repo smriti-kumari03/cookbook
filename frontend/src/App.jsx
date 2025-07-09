@@ -1,4 +1,4 @@
-import './App.css'
+import './sass/main.scss'
 import { useSelector, useDispatch } from 'react-redux'
 import { setMessage } from './store/slice/testSlice'
 

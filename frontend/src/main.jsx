@@ -4,7 +4,7 @@ import { Provider } from 'react-redux';
 
 import PageRoutes from './routes';
 import store from './store/store';
-import './index.css';
+import './sass/main.scss';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

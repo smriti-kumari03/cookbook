@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
-
+import '../sass/main.scss'
 
 import ProtectedRoutes from './ProtectedRoutes'
 import NotFound from '../pages/NotFound'
