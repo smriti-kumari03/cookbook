@@ -47,6 +47,16 @@ urlpatterns = [
 
     # auth
     path('backend/api/auth/', include('authentication.urls')),
+
+    # categories
+    path('backend/api/category/', include('category.urls')),
+
+    # ingredient
+    path('backend/api/ingredients/', include('ingredient.urls')),
+    # recipe
+    path('backend/api/recipes/', include('recipe.urls')),
+    # cookbook
+    path('backend/api/cookbooks/', include('cookbook.urls'))
 ]
 
 if settings.DEBUG:
