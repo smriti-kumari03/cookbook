@@ -1,6 +1,29 @@
-.cookbooks{
-    width: 25%;
+.cookbooks-container{
+    width: 30%;
     float: right;
     height: 100%;
     box-shadow: -10px 0px 10px rgb(217, 217, 217);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    .cookbook{
+        display: flex;
+        margin: 15px 0px;
+        align-items: flex-end;
+        .book{
+            cursor: pointer;
+            box-shadow: 5px 5px 10px rgb(174, 174, 174);
+            padding: 70px 10px 10px 10px;
+            margin-right: 10px;
+            border: 1px solid black;
+            border-radius: 5px;
+            background-image: url('../../../assets/texture12.avif');
+            background-repeat: no-repeat;
+            background-size: cover;
+            h4{
+                margin-bottom: 50px;
+            }
+        }
+    }
 }
