@@ -7,7 +7,6 @@ export default function Recipes(){
             <div className='upper-recipe'>
                 <img src='/src/assets/Ai3.jpg' alt='recipe-photo' className='recipe-photo'/>
                 <h4>Paste Mit Makaroni</h4>
-                
             </div>
             <p>This is a fine recipe for making pasta mit makaroni which is pretty much the same ;)</p>
         </div>
