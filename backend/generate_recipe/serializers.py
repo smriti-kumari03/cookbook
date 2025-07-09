@@ -1,0 +1,23 @@
+from rest_framework import serializers
+
+
+class RecipeRequestSerializer(serializers.Serializer):
+    user_prompt = serializers.CharField()
+    ingredients = serializers.ListField(
+        child=serializers.CharField(), required=False, default=[]
+    )
+    food_styles = serializers.ListField(
+        child=serializers.CharField(), required=False, default=[]
+    )
+    dietary_categories = serializers.ListField(
+        child=serializers.CharField(), required=False, default=[]
+    )
+
+
+class RecipeResponseSerializer(serializers.Serializer):
+    title = serializers.CharField()
+    description = serializers.CharField()
+    difficulty = serializers.ChoiceField(choices=['Easy', 'Medium', 'Hard'])
+    ingredients = serializers.ListField(child=serializers.CharField())
+    dietary_categories = serializers.ListField(child=serializers.CharField())
+    food_styles = serializers.ListField(child=serializers.CharField())

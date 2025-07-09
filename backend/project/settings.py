@@ -62,6 +62,7 @@ INSTALLED_APPS = [
     'recipe',
     'cookbook',
     'category',
+    'generate_recipe',
 
     # Third-party apps
     "rest_framework",
@@ -195,3 +196,5 @@ EMAIL_HOST = os.environ.get('EMAIL_HOST')
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 EMAIL_PORT = os.environ.get('EMAIL_PORT')
+
+OPENAI_API_KEY = os.environ.get('OPENAI_API_KEY')
