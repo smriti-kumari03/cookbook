@@ -1,4 +1,7 @@
 import json
+import os
+import requests
+import uuid
 
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
@@ -8,7 +11,7 @@ from openai import OpenAI
 from django.conf import settings
 from drf_yasg.utils import swagger_auto_schema
 
-from .serializers import RecipeRequestSerializer, RecipeResponseSerializer
+from .serializers import RecipeRequestSerializer, RecipeResponseSerializer, ImageGenerationRequestSerializer
 
 client = OpenAI(api_key=settings.OPENAI_API_KEY)
 
@@ -101,5 +104,54 @@ def generate_recipe(request):
                             status=status.HTTP_500_INTERNAL_SERVER_ERROR)
         except Exception as e:
             return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+    else:
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@swagger_auto_schema(
+    method='post',
+    request_body=ImageGenerationRequestSerializer,
+    responses={200: "Returns JSON with {'image_uri': '/media-files/...'}"}
+)
+@api_view(['POST'])
+@permission_classes([AllowAny])
+def generate_image(request):
+    serializer = ImageGenerationRequestSerializer(data=request.data)
+    if serializer.is_valid():
+        recipe_name = serializer.validated_data.get('prompt')
+
+        # Build a specialized prompt for DALL·E
+        image_prompt = f"Photorealistic image of a freshly prepared {recipe_name}, served on a plate, high detail, realistic lighting, studio photography."
+
+        try:
+            # Generate image with DALL·E-3
+            response = client.images.generate(
+                model="dall-e-3",
+                prompt=image_prompt,
+                size="1024x1024"
+            )
+            image_url = response.data[0].url
+
+            # Download
+            img_response = requests.get(image_url)
+            if img_response.status_code != 200:
+                return Response({"error": "Failed to download generated image."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+            # Save to media-files/ai_images/
+            folder_path = os.path.join(settings.MEDIA_ROOT, "ai_images")
+            os.makedirs(folder_path, exist_ok=True)
+
+            filename = f"generated_{uuid.uuid4().hex}.png"
+            file_path = os.path.join(folder_path, filename)
+            with open(file_path, 'wb') as f:
+                f.write(img_response.content)
+
+            # Return the URI
+            image_uri = request.build_absolute_uri(f"{settings.MEDIA_URL}ai_images/{filename}")
+            return Response({"image_uri": image_uri})
+
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
     else:
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)

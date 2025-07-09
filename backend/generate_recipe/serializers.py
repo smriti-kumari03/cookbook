@@ -21,3 +21,7 @@ class RecipeResponseSerializer(serializers.Serializer):
     ingredients = serializers.ListField(child=serializers.CharField())
     dietary_categories = serializers.ListField(child=serializers.CharField())
     food_styles = serializers.ListField(child=serializers.CharField())
+
+
+class ImageGenerationRequestSerializer(serializers.Serializer):
+    prompt = serializers.CharField()
