@@ -2,7 +2,7 @@ import axios from 'axios'
 import { store } from '../app/store'
 
 const api = axios.create({
-  baseURL: 'http://localhost:8000/backend/api',
+  baseURL: 'https://g2-cookbook.propulsion-learn.ch/backend/api/',
   withCredentials: false,
 })
 
