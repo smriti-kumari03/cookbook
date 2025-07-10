@@ -19,10 +19,10 @@ export default function SingleCookbook({ book }) {
             <h3>{book.title}</h3>
             {height === 'auto' &&
                 <p className="book-details">
-                  <b className="highlighted">Author:</b> {book.user.username || book.user.first_name}<br/>
+                  <b className="highlighted">Author:</b> <b><i>{book.user.username || book.user.first_name}</i></b><br/>
                   <span className="mini">Created: {new Date(book.created).toLocaleDateString()}</span><br/><br/>
                   <b className="highlighted">Description:</b><br/>
-                  {book.description}
+                  <i>{book.description}</i>
                   {height === 'auto' && book.recipes.length &&
                     <>
                     <br/><br/><b className="highlighted">recipes:</b>
