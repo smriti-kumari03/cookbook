@@ -58,7 +58,7 @@ urlpatterns = [
     # cookbook
     path('backend/api/cookbooks/', include('cookbook.urls')),
     # ai
-    path('backend/api/', include('generate_recipe.urls'))
+    path('backend/api/ai/', include('generate_recipe.urls'))
 ]
 
 if settings.DEBUG:

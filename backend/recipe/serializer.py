@@ -47,7 +47,7 @@ This is an example of how the body of a POST request should look like at the end
   "food_styles": [2],
   "cookbooks": [1],
   "recipe_ingredients": [
-    { "ingredient": 1, "quantity": "200 g" },
+    { "ingredient": {"name": "carrots"}, "quantity": "200 g" },
     { "ingredient": 2, "quantity": "2 tablespoons" }
   ]
 }
