@@ -4,7 +4,7 @@ import requests
 import uuid
 
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 from openai import OpenAI
@@ -22,7 +22,7 @@ client = OpenAI(api_key=settings.OPENAI_API_KEY)
     responses={200: RecipeResponseSerializer}
 )
 @api_view(['POST'])
-@permission_classes([AllowAny])
+@permission_classes([IsAuthenticated])
 def generate_recipe(request):
     serializer = RecipeRequestSerializer(data=request.data)
     if serializer.is_valid():
@@ -122,7 +122,7 @@ def generate_recipe(request):
     responses={200: "Returns JSON with {'image_uri': '/media-files/...'}"}
 )
 @api_view(['POST'])
-@permission_classes([AllowAny])
+@permission_classes([IsAuthenticated])
 def generate_image(request):
     serializer = ImageGenerationRequestSerializer(data=request.data)
     if serializer.is_valid():
