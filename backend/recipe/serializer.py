@@ -3,8 +3,28 @@ from recipe.models import Recipe, RecipeIngredient
 from ingredient.models import Ingredient
 
 
+class IngredientFlexibleField(serializers.Field):
+    def to_internal_value(self, data):
+        if isinstance(data, int):
+            try:
+                return Ingredient.objects.get(id=data)
+            except Ingredient.DoesNotExist:
+                raise serializers.ValidationError(f"Ingredient with id {data} does not exist.")
+        elif isinstance(data, dict) and "name" in data:
+            name = data["name"].strip().lower()
+            ingredient, created = Ingredient.objects.get_or_create(name=name)
+            return ingredient
+        raise serializers.ValidationError("Ingredient must be an ID or {'name': ...}.")
+
+    def to_representation(self, obj):
+        return {
+            "id": obj.id,
+            "name": obj.name
+        }
+
+
 class RecipeIngredientSerializer(serializers.ModelSerializer):
-    ingredient = serializers.PrimaryKeyRelatedField(queryset=Ingredient.objects.all())
+    ingredient = IngredientFlexibleField()
 
     class Meta:
         model = RecipeIngredient
@@ -47,8 +67,8 @@ This is an example of how the body of a POST request should look like at the end
   "food_styles": [2],
   "cookbooks": [1],
   "recipe_ingredients": [
-    { "ingredient": {"name": "carrots"}, "quantity": "200 g" },
-    { "ingredient": 2, "quantity": "2 tablespoons" }
+    { "ingredient": {"name": "carrots"}, "quantity": "200 g" }, # unknown ingredient
+    { "ingredient": 2, "quantity": "2 tablespoons" } # known ingredient
   ]
 }
 
