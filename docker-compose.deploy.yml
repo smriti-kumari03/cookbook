@@ -33,7 +33,7 @@ services:
         - *ai-environment
     volumes:
       - static_files:/static-files
-      - media_files:/media-files
+#      - media_files:/media-files
       - ./backend/media-files:/media-files
       - frontend_build:/frontend/dist
 
