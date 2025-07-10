@@ -6,9 +6,14 @@
     background-repeat: repeat;
     background-size: cover;
     overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     .recipe-item{
         display: grid;
         grid-template-columns: 1fr 1fr;
+
+        padding-top: 20px;
     }
 
 }
