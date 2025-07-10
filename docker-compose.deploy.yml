@@ -51,7 +51,7 @@ services:
       - "443:443"
     volumes:
       - static_files:/static-files
-      - media-files:/media-files
+      - media_files:/media-files
       - frontend_build:/frontend_build
       - ./nginx:/etc/nginx/conf.d/
       - /etc/letsencrypt:/etc/letsencrypt:ro
