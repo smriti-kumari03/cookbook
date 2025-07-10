@@ -91,6 +91,8 @@ def generate_recipe(request):
             # Parse JSON
             data = json.loads(content)
 
+            # return Response(data)
+
             # If the AI returned a contradiction error
             if "error" in data:
                 return Response({"error": data["error"]}, status=status.HTTP_400_BAD_REQUEST)
