@@ -19,6 +19,11 @@ import GeneralLayout from '../layouts/GeneralLayout.jsx'
 import LandingPage from '../pages/LandingPage.jsx'
 import Signin from '../components/Auth/Signin.jsx'
 import Signup from '../components/Auth/Signup.jsx'
+import Congratulations from '../components/Congratulation/Congratulation.jsx'
+import AccountCreation from '../components/AccountCreation/AccountCreation.jsx'
+import ForgotPassword from '../components/ForgotPassword/ForgotPassword.jsx'
+import ForgotCongrats from '../components/ForgotPassword/ForgotCongrats.jsx'
+import ResetPassword from '../components/ResetPassword/ResetPassword.jsx'
 
 
 
@@ -32,8 +37,14 @@ const PageRoutes = () => {
         </Route>
         <Route path='/auth' element={<AuthLayout/>}>
               <Route path='login' element={<Signin />} />
+                  <Route path='forgot-password' element={<ForgotPassword />} />
+                      <Route path='congrats' element={<ForgotCongrats />} />
+                      <Route path='resetpass' element={<ResetPassword />} />
               <Route path='signup' element={<Signup />} />
+              <Route path='congratulations' element={<Congratulations />} />
+                  <Route path='account' element={<AccountCreation />} />
         </Route>
+
         <Route element={<ProtectedRoutes />}>
             {/*
             protected pages
