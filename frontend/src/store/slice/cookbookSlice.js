@@ -4,7 +4,7 @@ import api from "../../axios/api";
 export const fetchPublicCookbooks = createAsyncThunk(
   "cookbooks/fetchPublic",
   async () => {
-    const response = await api.get("/cookbooks/");
+    const response = await api.get("cookbooks/");
     return response.data;
   }
 );

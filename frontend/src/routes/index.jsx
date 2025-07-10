@@ -26,6 +26,8 @@ import ForgotCongrats from '../components/ForgotPassword/ForgotCongrats.jsx'
 import ResetPassword from '../components/ResetPassword/ResetPassword.jsx'
 
 
+import CreateRecipePage from '../pages/CreateRecipePage'
+
 
 const PageRoutes = () => {
   return (
@@ -33,7 +35,7 @@ const PageRoutes = () => {
       <Routes>
         <Route path="/" element={<GeneralLayout />}>
           <Route path='' element={<LandingPage/>}/>
-          
+          <Route path="/recipes/create" element={<CreateRecipePage />} /> {/* eventually to move into protected routes */}
         </Route>
         <Route path='/auth' element={<AuthLayout/>}>
               <Route path='login' element={<Signin />} />
