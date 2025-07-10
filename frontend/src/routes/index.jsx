@@ -16,6 +16,7 @@ import VerificationSection from '../components/AuthComp/VerificationSection.jsx'
 import App from '../App.jsx'
 import AuthLayout from '../layouts/AuthLayout.jsx'
 import GeneralLayout from '../layouts/GeneralLayout.jsx'
+import LandingPage from '../pages/LandingPage.jsx'
 
 
 
@@ -24,7 +25,7 @@ const PageRoutes = () => {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<GeneralLayout />}>
-          <Route path='' element={<App/>}/>
+          <Route path='' element={<LandingPage/>}/>
           
         </Route>
         <Route path='/auth' element={<AuthLayout/>}>
