@@ -3,6 +3,7 @@ import Cookbooks from "../components/Cookbooks/SingleCookbook/Cookbook";
 
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 
 import { fetchPublicRecipes } from "../store/slice/recipeSlice";
 import { fetchPublicCookbooks } from "../store/slice/cookbookSlice";
@@ -28,10 +29,11 @@ export default function LandingPage() {
   return (
     <div className="paging">
       <div>
-        <h2>Public Recipes</h2>
         {recipesStatus === "loading" && <p>Loading recipes...</p>}
-        <h2>Public Cookbooks</h2>
         {cookbooksStatus === "loading" && <p>Loading cookbooks...</p>}
+        <Link to="/recipes/create">
+          <button>Create a Recipe</button>
+        </Link>
       </div>
       <Recipes recipes={recipes} />
       <Cookbooks cookbooks={cookbooks} />
