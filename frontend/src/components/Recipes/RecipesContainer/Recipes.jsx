@@ -1,4 +1,4 @@
-import './recipes.scss'
+import './recipes1.scss'
 import SingleRecipe from '../SingleRecipe/Recipe'
 
 export default function Recipes ({recipes}) {
