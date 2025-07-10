@@ -10,7 +10,7 @@ export default function SingleRecipe({ recipe }) {
             <img className="recipe-photo" src={recipe.image_url_display || DefaultFood} alt="photo"/>
             <h4>{recipe.title}</h4>
           </div>
-          <p>{recipe.description}</p>
+          <p><i>{recipe.description}</i></p>
         </div>
       
       </>

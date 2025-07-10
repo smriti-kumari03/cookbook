@@ -13,7 +13,10 @@ export default function Header () {
                 <h2 className="message">Hello, username</h2> 
                 <button className="login">Logout</button></>
                 }
-                {!loggedin && <Link to='/auth/login' className="login">Login</Link>}
+                {!loggedin && <>
+                <Link to='/auth/login' className="login">Login</Link>
+                </>}
+            
             </header>
     </>
     
