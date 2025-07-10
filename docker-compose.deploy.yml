@@ -34,7 +34,7 @@ services:
     volumes:
       - static_files:/static-files
 #      - media_files:/media-files
-      - ./backend/media-files:/media-files
+      - ./backend/media-files:/backend/media-files
       - frontend_build:/frontend/dist
 
   postgres:
