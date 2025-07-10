@@ -11,4 +11,4 @@ class CookbookSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Cookbook
-        fields = ['id', 'title', 'description', 'user', 'created', 'updated', 'recipes']
+        fields = ['id', 'title', 'description', 'user', 'created', 'updated', 'recipes', 'image']
