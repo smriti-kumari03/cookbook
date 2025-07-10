@@ -33,8 +33,7 @@ services:
         - *ai-environment
     volumes:
       - static_files:/static-files
-#      - media_files:/media-files
-      - ./backend/media-files:/backend/media-files
+      - media_files:/media-files
       - frontend_build:/frontend/dist
 
   postgres:
@@ -52,7 +51,7 @@ services:
       - "443:443"
     volumes:
       - static_files:/static-files
-      - ./backend/media-files:/backend/media-files
+      - media-files:/media-files
       - frontend_build:/frontend_build
       - ./nginx:/etc/nginx/conf.d/
       - /etc/letsencrypt:/etc/letsencrypt:ro
