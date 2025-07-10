@@ -1,5 +1,5 @@
 import "./recipe.scss";
-import DefaultFood from '../../../assets/Ai2.jpg'
+import DefaultFood from '../../../assets/food13.jpg'
 
 export default function SingleRecipe({ recipe }) {
   return (
