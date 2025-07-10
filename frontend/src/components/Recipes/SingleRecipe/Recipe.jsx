@@ -2,7 +2,7 @@ import "./recipe.scss";
 
 export default function SingleRecipe({ recipes }) {
   return (
-    <div className="recipes-container">
+      <>
       {recipes.map((recipe) => (
         <div className="recipe" key={recipe.id}>
           <div className="upper-recipe">
@@ -12,6 +12,6 @@ export default function SingleRecipe({ recipes }) {
           <p>{recipe.description}</p>
         </div>
       ))}
-    </div>
+      </>
   );
 }
