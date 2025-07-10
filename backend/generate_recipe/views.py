@@ -28,7 +28,7 @@ def generate_recipe(request):
     if serializer.is_valid():
         data = serializer.validated_data
         user_prompt = data.get('user_prompt')
-        ingredients = data.get('ingredients')
+        recipe_ingredients = data.get('recipe_ingredients')
         food_styles = data.get('food_styles')
         dietary_categories = data.get('dietary_categories')
 
@@ -39,7 +39,7 @@ def generate_recipe(request):
 
         INPUT:
         - User prompt: "{user_prompt}"
-        - Ingredients: {ingredients}
+        - Recipe Ingredients: {recipe_ingredients}
         - Food styles: {food_styles}
         - Dietary categories: {dietary_categories}
 
@@ -55,7 +55,7 @@ def generate_recipe(request):
         - title: short recipe title.
         - description: detailed cooking instructions (steps to prepare the dish).
         - difficulty: one of "Easy", "Medium", "Hard".
-        - ingredients: list of strings.
+        - ingredients: into list of ingredients and quantity (ex. {{"ingredient": {{"name": "carrot"}}, "quantity": "200g"}}).
         - dietary_categories: list of dietary tags (e.g. "Contains dairy", "Vegan").
         - food_styles: list of tags (e.g. "Italian", "Comfort food").
 
@@ -65,9 +65,15 @@ def generate_recipe(request):
           "title": "...",
           "description": "...",
           "difficulty": "...",
-          "ingredients": [...],
-          "dietary_categories": [...],
-          "food_styles": [...]
+          "recipe_ingredients": [
+             {{"ingredient": {{"name": "..."}}, "quantity": "..." }}
+          ],
+          "dietary_categories": [
+             {{"name": "...", "description": "..."}}
+          ],
+          "food_styles": [
+             {{"name": "...", "description": "..."}}
+          ]
         }}
         or in case of contradiction or irrelevant data:
         {{
@@ -84,6 +90,8 @@ def generate_recipe(request):
 
             # Parse JSON
             data = json.loads(content)
+
+            # return Response(data)
 
             # If the AI returned a contradiction error
             if "error" in data:

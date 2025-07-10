@@ -1,10 +1,34 @@
 from rest_framework import serializers
 from recipe.models import Recipe, RecipeIngredient
+from category.serializer import DietaryCategoryFlexibleField, FoodStyleFlexibleField
 from ingredient.models import Ingredient
+
+from customUser.serializer import CustomUserSerializer
+from cookbook.basic_serializer import BasicCookbookSerializer
+
+
+class IngredientFlexibleField(serializers.Field):
+    def to_internal_value(self, data):
+        if isinstance(data, int):
+            try:
+                return Ingredient.objects.get(id=data)
+            except Ingredient.DoesNotExist:
+                raise serializers.ValidationError(f"Ingredient with id {data} does not exist.")
+        elif isinstance(data, dict) and "name" in data:
+            name = data["name"].strip().lower()
+            ingredient, created = Ingredient.objects.get_or_create(name=name)
+            return ingredient
+        raise serializers.ValidationError("Ingredient must be an ID or {'name': ...}.")
+
+    def to_representation(self, obj):
+        return {
+            "id": obj.id,
+            "name": obj.name
+        }
 
 
 class RecipeIngredientSerializer(serializers.ModelSerializer):
-    ingredient = serializers.PrimaryKeyRelatedField(queryset=Ingredient.objects.all())
+    ingredient = IngredientFlexibleField()
 
     class Meta:
         model = RecipeIngredient
@@ -14,17 +38,40 @@ class RecipeIngredientSerializer(serializers.ModelSerializer):
 class RecipeSerializer(serializers.ModelSerializer):
     recipe_ingredients = RecipeIngredientSerializer(many=True)
 
+    # Flexible input fields
+    dietary_categories = serializers.ListField(
+        child=DietaryCategoryFlexibleField(), required=False, write_only=True
+    )
+    food_styles = serializers.ListField(
+        child=FoodStyleFlexibleField(), required=False, write_only=True
+    )
+
+    # Unified output via SerializerMethodField
+    dietary_categories_output = serializers.SerializerMethodField(read_only=True)
+    food_styles_output = serializers.SerializerMethodField(read_only=True)
+
+    user = CustomUserSerializer(read_only=True)
+    cookbooks = BasicCookbookSerializer(many=True)
+
     class Meta:
         model = Recipe
         fields = [
-            'id', 'title', 'description', 'difficulty',
-            'user', 'dietary_categories', 'food_styles', 'cookbooks',
-            'recipe_ingredients', 'created', 'updated'
+            'id', 'title', 'description', 'difficulty', 'user',
+            'dietary_categories', 'food_styles',  # for input
+            'dietary_categories_output', 'food_styles_output',  # for output
+            'cookbooks', 'recipe_ingredients', 'created', 'updated'
         ]
 
     def create(self, validated_data):
         ingredients_data = validated_data.pop('recipe_ingredients')
+        dietary_categories = validated_data.pop('dietary_categories', [])
+        food_styles = validated_data.pop('food_styles', [])
+        cookbooks = validated_data.pop('cookbooks', [])
+
         recipe = Recipe.objects.create(**validated_data)
+        recipe.dietary_categories.set(dietary_categories)
+        recipe.food_styles.set(food_styles)
+        recipe.cookbooks.set(cookbooks)
 
         for item in ingredients_data:
             RecipeIngredient.objects.create(
@@ -34,6 +81,18 @@ class RecipeSerializer(serializers.ModelSerializer):
             )
 
         return recipe
+
+    def get_dietary_categories_output(self, instance):
+        return [
+            {"id": cat.id, "name": cat.name, "description": cat.description}
+            for cat in instance.dietary_categories.all()
+        ]
+
+    def get_food_styles_output(self, instance):
+        return [
+            {"id": style.id, "name": style.name, "description": style.description}
+            for style in instance.food_styles.all()
+        ]
 
 
 """
@@ -47,8 +106,8 @@ This is an example of how the body of a POST request should look like at the end
   "food_styles": [2],
   "cookbooks": [1],
   "recipe_ingredients": [
-    { "ingredient": {"name": "carrots"}, "quantity": "200 g" },
-    { "ingredient": 2, "quantity": "2 tablespoons" }
+    { "ingredient": {"name": "carrots"}, "quantity": "200 g" }, # unknown ingredient
+    { "ingredient": 2, "quantity": "2 tablespoons" } # known ingredient
   ]
 }
 
