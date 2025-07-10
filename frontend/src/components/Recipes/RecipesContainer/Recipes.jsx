@@ -1,5 +1,9 @@
 import './recipes.scss'
+import SingleRecipe from '../SingleRecipe/Recipe'
 
 export default function Recipes ({recipes}) {
-    return <>Recipes</>
+    return <div className="recipes-container">
+        <h2>Public Recipes</h2>
+        <SingleRecipe recipes={recipes}/>
+    </div>
 }

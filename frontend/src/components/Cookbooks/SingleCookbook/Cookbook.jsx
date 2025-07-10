@@ -1,9 +1,8 @@
 import "./cookbook.scss";
 
 export default function SingleCookbook({ cookbooks }) {
-  return (
-    <div className="cookbooks-container">
-      {cookbooks.map((book) => (
+  return <>{
+        cookbooks.map((book) => (
         <div className="cookbook" key={book.id}>
           <div className="book">
             <h4>{book.title}</h4>
@@ -14,7 +13,6 @@ export default function SingleCookbook({ cookbooks }) {
             <p>{book.recipes?.length ?? 0} recipes</p>
           </div>
         </div>
-      ))}
-    </div>
-  );
+      ))
+    }</>
 }
