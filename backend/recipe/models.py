@@ -14,6 +14,8 @@ class Recipe(models.Model):
     difficulty = models.CharField(max_length=10, choices=DIFFICULTY_CHOICES)
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
+    image = models.ImageField(upload_to='cookbook_images/', null=True, blank=True)
+    image_url = models.URLField(max_length=500, blank=True, null=True)
 
     # relationship with others fields
 
