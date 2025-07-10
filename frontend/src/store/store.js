@@ -1,14 +1,18 @@
-import { configureStore } from '@reduxjs/toolkit'
-import testReducer from './slice/testSlice'
-import authSlice from './slice/authSlice'
-import userSlice from './slice/userSlice'
+import { configureStore } from "@reduxjs/toolkit";
+import testReducer from "./slice/testSlice";
+import authReducer from "./slice/authSlice";
+import userReducer from "./slice/userSlice";
+import recipeReducer from "./slice/recipeSlice";
+import coobookReducer from "./slice/cookbookSlice";
 
 const store = configureStore({
   reducer: {
     test: testReducer,
-    auth: authSlice,
-    user: userSlice
+    auth: authReducer,
+    users: userReducer,
+    recipes: recipeReducer,
+    cookbooks: coobookReducer,
   },
-})
+});
 
-export default store
+export default store;

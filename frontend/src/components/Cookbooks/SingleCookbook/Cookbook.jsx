@@ -1,17 +1,20 @@
-import './cookbook.scss'
+import "./cookbook.scss";
 
-export default function Cookbook(){
-
-    return <div className='cookbooks-container'>
-        <div className='cookbook'>
-            <div className='book'>
-                <h4>My Recipe Book</h4>
-                <p>Author Name</p>
-            </div>
-            <div className='details'>
-                <p>06/07/2025</p>
-                <p>2k</p>
-            </div>
+export default function Cookbooks({ cookbooks }) {
+  return (
+    <div className="cookbooks-container">
+      {cookbooks.map((book) => (
+        <div className="cookbook" key={book.id}>
+          <div className="book">
+            <h4>{book.title}</h4>
+            <p>{book.user}</p>
+          </div>
+          <div className="details">
+            <p>{new Date(book.created).toLocaleDateString()}</p>
+            <p>{book.recipes?.length ?? 0} recipes</p>
+          </div>
         </div>
+      ))}
     </div>
+  );
 }
