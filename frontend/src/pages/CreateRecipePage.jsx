@@ -7,7 +7,8 @@ import { fetchFoodStyles } from "../store/slice/foodStyleSlice";
 import { fetchPublicRecipes } from "../store/slice/recipeSlice";
 import { fetchPublicCookbooks } from "../store/slice/cookbookSlice";
 import { createIngredient } from "../store/slice/ingredientSlice";
-import { createRecipe } from "../store/slice/recipeSlice";
+/* import { createRecipe } from "../store/slice/recipeSlice"; */
+import api from "../axios/api";
 
 export default function CreateRecipePage() {
   const dispatch = useDispatch();
@@ -27,6 +28,7 @@ export default function CreateRecipePage() {
     selectedFoodStyles: [],
     selectedDietaryCategories: [],
     ingredientsToUse: [],
+    image_url: "",
   });
 
   const [ingredientSearch, setIngredientSearch] = useState("");
@@ -34,6 +36,8 @@ export default function CreateRecipePage() {
 
   const [createStatus, setCreateStatus] = useState("idle"); // 'idle' | 'success' | 'error'
   const [errorMessage, setErrorMessage] = useState("");
+
+  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
 
   const allIngredients = useSelector((state) => state.ingredients.list || []);
   const foodStyles = useSelector((state) => state.foodStyles?.list || []);
@@ -46,7 +50,6 @@ export default function CreateRecipePage() {
   const filteredIngredients = allIngredients.filter((ing) =>
     ing.name.toLowerCase().includes(ingredientSearch.toLowerCase())
   );
-
 
   const addIngredientToRecipe = (ingredient) => {
     if (!ingredient || !ingredientQuantity) return;
@@ -82,6 +85,45 @@ export default function CreateRecipePage() {
     }
   };
 
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const imageUrl = URL.createObjectURL(file);
+    setFormData((prev) => ({ ...prev, image_url: imageUrl }));
+  };
+
+  const generateImageWithAI = async () => {
+    const prompt = `Image of a recipe called ${formData.title || "a dish"}`;
+    setIsGeneratingImage(true);
+
+    try {
+      const response = await api.post(
+        "ai/generate-image/",
+        { prompt },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization:
+              "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNjE3NTU0LCJpYXQiOjE3NTIxODU1NTQsImp0aSI6IjYxOWNiZjFmNzRhNTQzMmVhNjdlZThiNGM3NGI1Y2RmIiwidXNlcl9pZCI6NX0.xpLOgdlS30Bty3GyqEHx-HsmCuxJlPlH9r2H4MI7_64",
+          },
+        }
+      );
+
+      const data = response.data;
+
+      setFormData((prev) => ({
+        ...prev,
+        image_url: data.image_uri,
+      }));
+    } catch (error) {
+      console.error("Image generation failed:", error);
+      setErrorMessage("Image generation failed");
+    } finally {
+      setIsGeneratingImage(false);
+    }
+  };
+
   const handleSave = async () => {
     if (!validateRecipeForm()) return;
 
@@ -103,14 +145,16 @@ export default function CreateRecipePage() {
         ingredient: ing.id,
         quantity: ing.quantity,
       })),
+      image_url: formData.image_url,
     };
 
     setCreateStatus("loading");
     setErrorMessage("");
 
     try {
-      const result = await dispatch(createRecipe(payload)).unwrap();
-      setCreateStatus("success"); // <- aggiunta!
+      console.log("📦 PAYLOAD to submit:", payload);
+      /* const result = await dispatch(createRecipe(payload)).unwrap(); */
+      /* setCreateStatus("success"); */
       setFormData({
         title: "",
         description: "",
@@ -119,8 +163,8 @@ export default function CreateRecipePage() {
         selectedFoodStyles: [],
         selectedDietaryCategories: [],
         ingredientsToUse: [],
+        image_url: "",
       });
-      console.log(result);
       dispatch(fetchPublicRecipes());
     } catch (err) {
       console.error(err);
@@ -299,10 +343,30 @@ export default function CreateRecipePage() {
           </div>
         </section>
 
-        {/* IMAGE + AI */}
+        {/* UPLOAD IMAGE */}
+        <section className="form-section upload-image">
+          <label htmlFor="imageUpload">Upload an image:</label>
+          <input
+            id="imageUpload"
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
+          />
+          {formData.image_url && (
+            <img
+              src={formData.image_url}
+              alt="preview"
+              style={{ width: "200px", marginTop: "10px", borderRadius: "8px" }}
+            />
+          )}
+        </section>
+
+        {/* GENERATE IMAGE */}
         <section className="form-section ai-section">
-          <button>Upload an image</button>
-          <button>Generate Image with AI</button>
+          {isGeneratingImage && <div className="spinner"></div>}
+          <button type="button" onClick={generateImageWithAI}>
+            Generate Image with AI
+          </button>
         </section>
 
         <section className="form-section ai-text">
