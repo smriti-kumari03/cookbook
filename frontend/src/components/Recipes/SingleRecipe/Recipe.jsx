@@ -1,14 +1,17 @@
-import './recipe.scss'
+import "./recipe.scss";
 
-export default function Recipes(){
-
-    return <div className='recipes-container'>
-        <div className='recipe'>
-            <div className='upper-recipe'>
-                <div className='recipe-photo'></div>
-                <h4>Paste Mit Makaroni</h4>
-            </div>
-            <p>This is a fine recipe for making pasta mit makaroni which is pretty much the same ;)</p>
+export default function Recipes({ recipes }) {
+  return (
+    <div className="recipes-container">
+      {recipes.map((recipe) => (
+        <div className="recipe" key={recipe.id}>
+          <div className="upper-recipe">
+            <div className="recipe-photo"></div>
+            <h4>{recipe.title}</h4>
+          </div>
+          <p>{recipe.description}</p>
         </div>
+      ))}
     </div>
+  );
 }

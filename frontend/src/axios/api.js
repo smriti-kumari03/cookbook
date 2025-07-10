@@ -1,17 +1,16 @@
-import axios from 'axios'
-import { store } from '../app/store'
+import axios from "axios";
 
 const api = axios.create({
-  baseURL: 'https://g2-cookbook.propulsion-learn.ch/backend/api/',
+  baseURL: "https://g2-cookbook.propulsion-learn.ch/backend/api/",
   withCredentials: false,
-})
+});
 
-api.interceptors.request.use(config => {
-  const token = store.getState().auth.accessToken
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem("accessToken");
   if (token) {
-    config.headers.Authorization = `Bearer ${token}`
+    config.headers.Authorization = `Bearer ${token}`;
   }
-  return config
-})
+  return config;
+});
 
-export default api
+export default api;
