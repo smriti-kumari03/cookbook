@@ -126,10 +126,11 @@ def generate_recipe(request):
 def generate_image(request):
     serializer = ImageGenerationRequestSerializer(data=request.data)
     if serializer.is_valid():
-        recipe_name = serializer.validated_data.get('prompt')
+        user_prompt = serializer.validated_data.get('prompt')
 
         # Build a specialized prompt for DALL·E
-        image_prompt = f"Photorealistic image of a freshly prepared {recipe_name}, served on a plate, high detail, realistic lighting, studio photography."
+        image_prompt = (f"Photorealistic image of a freshly prepared {user_prompt}, served on a plate, high detail, realistic lighting, studio photography."
+                        f"or When it is mentioned as a cookbook then generate an image for a cookbook with the {user_prompt}")
 
         try:
             # Generate image with DALL·E-3
