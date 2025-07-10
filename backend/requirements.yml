@@ -12,3 +12,5 @@ dependencies:
       - pillow==11.3.0
       - flake8==7.3.0
       - gunicorn==23.0.0
+      - openai==1.93.3
+      - requests

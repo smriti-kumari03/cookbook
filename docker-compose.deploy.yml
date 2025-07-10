@@ -17,6 +17,9 @@ x-mail-environment: &mail-environment
   EMAIL_HOST_PASSWORD: ${EMAIL_HOST_PASSWORD}
   EMAIL_PORT: ${EMAIL_PORT}
 
+x-ai-environment: &ai-environment
+  OPENAI_API_KEY:
+
 services:
   backend:
 
@@ -27,6 +30,7 @@ services:
         - *django-environment
         - *postgres-environment
         - *mail-environment
+        - *ai-environment
     volumes:
       - static_files:/static-files
       - media_files:/media-files

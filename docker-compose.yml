@@ -1,6 +1,6 @@
 services:
   backend:
-    image: registry.gitlab.propulsion-home.ch/full-stack/batch-32-may-2025/cookbook-and-recipe-ai-generator-app/group-2/cookbook:latest
+    image: g2-cookbook:latest
     ports:
       - "8000:8000"
     command: "sh /scripts/dev.sh"
