@@ -55,7 +55,7 @@ def generate_recipe(request):
         - title: short recipe title.
         - description: detailed cooking instructions (steps to prepare the dish).
         - difficulty: one of "Easy", "Medium", "Hard".
-        - ingredients: list of strings.
+        - ingredients: into list of ingredients and quantity (ex. {{"ingredient": {{"name": "carrot"}}, "quantity": "200g"}}).
         - dietary_categories: list of dietary tags (e.g. "Contains dairy", "Vegan").
         - food_styles: list of tags (e.g. "Italian", "Comfort food").
 
@@ -65,7 +65,9 @@ def generate_recipe(request):
           "title": "...",
           "description": "...",
           "difficulty": "...",
-          "ingredients": [...],
+          "ingredients": [
+             {{"ingredient": {{"name": "..."}}, "quantity": "..." }},
+          ],
           "dietary_categories": [...],
           "food_styles": [...]
         }}

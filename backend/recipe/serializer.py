@@ -44,7 +44,16 @@ class RecipeSerializer(serializers.ModelSerializer):
 
     def create(self, validated_data):
         ingredients_data = validated_data.pop('recipe_ingredients')
+        dietary_categories = validated_data.pop('dietary_categories', [])
+        food_styles = validated_data.pop('food_styles', [])
+        cookbooks = validated_data.pop('cookbooks', [])
+
         recipe = Recipe.objects.create(**validated_data)
+
+        # Many-to-many relationships
+        recipe.dietary_categories.set(dietary_categories)
+        recipe.food_styles.set(food_styles)
+        recipe.cookbooks.set(cookbooks)
 
         for item in ingredients_data:
             RecipeIngredient.objects.create(
