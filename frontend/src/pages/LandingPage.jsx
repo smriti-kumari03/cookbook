@@ -21,16 +21,13 @@ export default function LandingPage() {
     dispatch(fetchPublicRecipes());
     dispatch(fetchPublicCookbooks());
   }, [dispatch]);
-
-  /* Debug */
-  console.log("Recipes: ", recipes);
+  
 
   return (
     <div className="paging">
       <div>
-        <h2>Public Recipes</h2>
+        
         {recipesStatus === "loading" && <p>Loading recipes...</p>}
-        <h2>Public Cookbooks</h2>
         {cookbooksStatus === "loading" && <p>Loading cookbooks...</p>}
       </div>
       <Recipes recipes={recipes} />
