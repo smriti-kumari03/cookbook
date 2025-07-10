@@ -1,6 +1,6 @@
 import "./recipe.scss";
 
-export default function Recipes({ recipes }) {
+export default function SingleRecipe({ recipes }) {
   return (
     <div className="recipes-container">
       {recipes.map((recipe) => (

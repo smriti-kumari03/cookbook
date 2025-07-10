@@ -1,6 +1,6 @@
 import "./cookbook.scss";
 
-export default function Cookbooks({ cookbooks }) {
+export default function SingleCookbook({ cookbooks }) {
   return (
     <div className="cookbooks-container">
       {cookbooks.map((book) => (

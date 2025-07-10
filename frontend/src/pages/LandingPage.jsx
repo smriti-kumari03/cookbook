@@ -1,6 +1,5 @@
-import Recipes from "../components/Recipes/SingleRecipe/Recipe";
-import Cookbooks from "../components/Cookbooks/SingleCookbook/Cookbook";
-
+import Recipes from "../components/Recipes/RecipesContainer/Recipes";
+import Cookbooks from "../components/Cookbooks/CookbooksContainer/Cookbooks";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
