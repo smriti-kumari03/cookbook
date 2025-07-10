@@ -28,7 +28,7 @@ def generate_recipe(request):
     if serializer.is_valid():
         data = serializer.validated_data
         user_prompt = data.get('user_prompt')
-        ingredients = data.get('ingredients')
+        recipe_ingredients = data.get('recipe_ingredients')
         food_styles = data.get('food_styles')
         dietary_categories = data.get('dietary_categories')
 
@@ -39,7 +39,7 @@ def generate_recipe(request):
 
         INPUT:
         - User prompt: "{user_prompt}"
-        - Ingredients: {ingredients}
+        - Recipe Ingredients: {recipe_ingredients}
         - Food styles: {food_styles}
         - Dietary categories: {dietary_categories}
 
@@ -65,11 +65,15 @@ def generate_recipe(request):
           "title": "...",
           "description": "...",
           "difficulty": "...",
-          "ingredients": [
-             {{"ingredient": {{"name": "..."}}, "quantity": "..." }},
+          "recipe_ingredients": [
+             {{"ingredient": {{"name": "..."}}, "quantity": "..." }}
           ],
-          "dietary_categories": [...],
-          "food_styles": [...]
+          "dietary_categories": [
+             {{"name": "...", "description": "..."}}
+          ],
+          "food_styles": [
+             {{"name": "...", "description": "..."}}
+          ]
         }}
         or in case of contradiction or irrelevant data:
         {{

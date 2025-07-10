@@ -1,6 +1,10 @@
 from rest_framework import serializers
 from recipe.models import Recipe, RecipeIngredient
+from category.serializer import DietaryCategoryFlexibleField, FoodStyleFlexibleField
 from ingredient.models import Ingredient
+
+from customUser.serializer import CustomUserSerializer
+from cookbook.basic_serializer import BasicCookbookSerializer
 
 
 class IngredientFlexibleField(serializers.Field):
@@ -34,12 +38,28 @@ class RecipeIngredientSerializer(serializers.ModelSerializer):
 class RecipeSerializer(serializers.ModelSerializer):
     recipe_ingredients = RecipeIngredientSerializer(many=True)
 
+    # Flexible input fields
+    dietary_categories = serializers.ListField(
+        child=DietaryCategoryFlexibleField(), required=False, write_only=True
+    )
+    food_styles = serializers.ListField(
+        child=FoodStyleFlexibleField(), required=False, write_only=True
+    )
+
+    # Unified output via SerializerMethodField
+    dietary_categories_output = serializers.SerializerMethodField(read_only=True)
+    food_styles_output = serializers.SerializerMethodField(read_only=True)
+
+    user = CustomUserSerializer(read_only=True)
+    cookbooks = BasicCookbookSerializer(many=True)
+
     class Meta:
         model = Recipe
         fields = [
-            'id', 'title', 'description', 'difficulty',
-            'user', 'dietary_categories', 'food_styles', 'cookbooks',
-            'recipe_ingredients', 'created', 'updated'
+            'id', 'title', 'description', 'difficulty', 'user',
+            'dietary_categories', 'food_styles',  # for input
+            'dietary_categories_output', 'food_styles_output',  # for output
+            'cookbooks', 'recipe_ingredients', 'created', 'updated'
         ]
 
     def create(self, validated_data):
@@ -49,8 +69,6 @@ class RecipeSerializer(serializers.ModelSerializer):
         cookbooks = validated_data.pop('cookbooks', [])
 
         recipe = Recipe.objects.create(**validated_data)
-
-        # Many-to-many relationships
         recipe.dietary_categories.set(dietary_categories)
         recipe.food_styles.set(food_styles)
         recipe.cookbooks.set(cookbooks)
@@ -63,6 +81,18 @@ class RecipeSerializer(serializers.ModelSerializer):
             )
 
         return recipe
+
+    def get_dietary_categories_output(self, instance):
+        return [
+            {"id": cat.id, "name": cat.name, "description": cat.description}
+            for cat in instance.dietary_categories.all()
+        ]
+
+    def get_food_styles_output(self, instance):
+        return [
+            {"id": style.id, "name": style.name, "description": style.description}
+            for style in instance.food_styles.all()
+        ]
 
 
 """

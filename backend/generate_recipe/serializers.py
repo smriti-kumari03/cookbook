@@ -1,4 +1,5 @@
 from rest_framework import serializers
+from category.serializer import DietaryCategorySerializer, FoodStyleSerializer
 
 
 class IngredientNameSerializer(serializers.Serializer):
@@ -27,9 +28,9 @@ class RecipeResponseSerializer(serializers.Serializer):
     title = serializers.CharField()
     description = serializers.CharField()
     difficulty = serializers.ChoiceField(choices=['Easy', 'Medium', 'Hard'])
-    ingredients = serializers.ListField(child=IngredientSerializer())
-    dietary_categories = serializers.ListField(child=serializers.CharField())
-    food_styles = serializers.ListField(child=serializers.CharField())
+    recipe_ingredients = serializers.ListField(child=IngredientSerializer())
+    dietary_categories = serializers.ListField(child=DietaryCategorySerializer())
+    food_styles = serializers.ListField(child=FoodStyleSerializer())
 
 
 class ImageGenerationRequestSerializer(serializers.Serializer):
