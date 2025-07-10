@@ -32,3 +32,17 @@ body {
 .paging{
     height: 100%;
 }
+.main-title{
+    width: 100%;
+    text-align: center;
+    padding: 15px 0px 15px 0px;
+    position: sticky;
+    top: 0;
+    background-color:aliceblue;
+}
+.paging{
+    display: flex;
+    position: relative;
+    top: 60px;
+    height: 93.5vh;
+}

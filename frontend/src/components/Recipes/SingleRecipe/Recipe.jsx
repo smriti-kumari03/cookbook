@@ -1,17 +1,18 @@
 import "./recipe.scss";
+import DefaultFood from '../../../assets/food13.jpg'
 
-export default function Recipes({ recipes }) {
+export default function SingleRecipe({ recipe }) {
   return (
-    <div className="recipes-container">
-      {recipes.map((recipe) => (
+      <>
+      
         <div className="recipe" key={recipe.id}>
           <div className="upper-recipe">
-            <div className="recipe-photo"></div>
+            <img className="recipe-photo" src={recipe.image_url_display || DefaultFood} alt="photo"/>
             <h4>{recipe.title}</h4>
           </div>
           <p>{recipe.description}</p>
         </div>
-      ))}
-    </div>
+      
+      </>
   );
 }

@@ -4,7 +4,7 @@ import requests
 import uuid
 
 from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework import status
 from openai import OpenAI
@@ -22,7 +22,7 @@ client = OpenAI(api_key=settings.OPENAI_API_KEY)
     responses={200: RecipeResponseSerializer}
 )
 @api_view(['POST'])
-@permission_classes([AllowAny])
+@permission_classes([IsAuthenticated])
 def generate_recipe(request):
     serializer = RecipeRequestSerializer(data=request.data)
     if serializer.is_valid():
@@ -122,14 +122,15 @@ def generate_recipe(request):
     responses={200: "Returns JSON with {'image_uri': '/media-files/...'}"}
 )
 @api_view(['POST'])
-@permission_classes([AllowAny])
+@permission_classes([IsAuthenticated])
 def generate_image(request):
     serializer = ImageGenerationRequestSerializer(data=request.data)
     if serializer.is_valid():
-        recipe_name = serializer.validated_data.get('prompt')
+        user_prompt = serializer.validated_data.get('prompt')
 
         # Build a specialized prompt for DALL·E
-        image_prompt = f"Photorealistic image of a freshly prepared {recipe_name}, served on a plate, high detail, realistic lighting, studio photography."
+        image_prompt = (f"Photorealistic image of a freshly prepared {user_prompt}, served on a plate, high detail, realistic lighting, studio photography."
+                        f"or When it is mentioned as a cookbook then generate an image for a cookbook with the {user_prompt}")
 
         try:
             # Generate image with DALL·E-3
