@@ -23,7 +23,7 @@ export default function UserPage () {
             setNextUrl(response.data.next)
             setLastUrl(response.data.previous)
         });
-        axios.get('https://g2-cookbook.propulsion-learn.ch/backend/api/cookbooks/')
+        axios.get('https://g2-cookbook.propulsion-learn.ch/backend/api/cookbooks/?limit=100&offset=0')
         .then((response)=>{
             setBooks(response.data.results.filter((cookbook)=>cookbook.user.username === me))
         })
