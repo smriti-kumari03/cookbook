@@ -19,8 +19,6 @@ export default function RecipePage() {
     useEffect(() => {
         axios.get(`https://g2-cookbook.propulsion-learn.ch/backend/api/recipes/${id}`)
         .then((response)=>{
-            
-            
             setRecipe(response.data)
             setLoading(false);
         })

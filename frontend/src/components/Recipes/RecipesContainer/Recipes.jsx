@@ -22,13 +22,14 @@ export default function Recipes () {
     return <div className="recipes-container">
         <h2 className='main-title'>Public Recipes</h2>
         {recipes === null && <div className='loading'>loading recipes...</div>}
+        <div className='buttons'>
+        {lastUrl && <button className='login' onClick={()=>setUrl(lastUrl)}>← Previous</button>}
+        {nextUrl && <button className='login' onClick={()=>setUrl(nextUrl)}>Next →</button>}
+        </div>
         {recipes !== null && <><div className='recipe-item'>
         {recipes.map((recipe) => (
         <SingleRecipe recipe={recipe} key={recipe.id}/>
         ))}
-        </div>
-        {lastUrl && <button className='login' onClick={()=>setUrl(lastUrl)}>← Previous</button>}
-        {nextUrl && <button className='login' onClick={()=>setUrl(nextUrl)}>Next →</button>}</>}
-        
+        </div></>}
     </div>
 }

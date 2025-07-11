@@ -8,7 +8,7 @@ export default function SingleRecipe({ recipe }) {
       <>
       
         <div className="recipe" key={recipe.id}>
-          <div className="upper-recipe" onClick={() => navigate(`recipe/${recipe.id}`)}>
+          <div className="upper-recipe" onClick={() => navigate(`/recipe/${recipe.id}`)}>
             <img className="recipe-photo" src={recipe.image_url_display || DefaultFood} alt="photo"/>
             <h4>{recipe.title}</h4>
           </div>
