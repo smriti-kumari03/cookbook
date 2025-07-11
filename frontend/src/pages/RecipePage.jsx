@@ -65,7 +65,7 @@ export default function RecipePage() {
                             <div>Created: {new Date(recipe.created).toLocaleDateString()}</div>
                             <div>Updated: {new Date(recipe.updated).toLocaleDateString()}</div>
                             {recipe.cookbooks.length > 0 && <div>
-                                <b>Cookbooks:</b>{recipe.cookbooks.map((cookbook)=>(
+                                <b>Cookbooks: </b>{recipe.cookbooks.map((cookbook)=>(
                                     <span key={cookbook.id}>{cookbook.title}, </span>
                                 ))}
                                 </div>}
