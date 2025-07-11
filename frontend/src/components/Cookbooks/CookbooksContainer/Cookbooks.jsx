@@ -9,7 +9,7 @@ export default function Cookbooks ({cookbooks}) {
         <div className='book-item'>
         {
         cookbooks.map((book) => (
-        <SingleCookbook book={book}/>
+        <SingleCookbook book={book} key={book.id}/>
                 ))
             }
             </div>
