@@ -17,13 +17,13 @@ export default function UserPage () {
     useEffect(()=>{
         axios.get(url)
         .then((response)=>{
-            setRecipes(response.data.results.filter((recipe)=>recipe.user.first_name === me))
+            setRecipes(response.data.results.filter((recipe)=>recipe.user.username === me))
             setNextUrl(response.data.next)
             setLastUrl(response.data.previous)
         });
         axios.get('https://g2-cookbook.propulsion-learn.ch/backend/api/cookbooks/')
         .then((response)=>{
-            setBooks(response.data.results.filter((cookbook)=>cookbook.user.first_name === me))
+            setBooks(response.data.results.filter((cookbook)=>cookbook.user.username === me))
         })
     }, [url])
 
