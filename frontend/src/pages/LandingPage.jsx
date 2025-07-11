@@ -7,7 +7,7 @@ import { fetchPublicRecipes } from "../store/slice/recipeSlice";
 import { fetchPublicCookbooks } from "../store/slice/cookbookSlice";
 
 export default function LandingPage() {
-  const { items: recipes, status: recipesStatus } = useSelector(
+  const { status: recipesStatus } = useSelector(
     (state) => state.recipes
   );
   const { items: cookbooks, status: cookbooksStatus } = useSelector(
