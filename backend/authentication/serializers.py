@@ -14,6 +14,11 @@ class RegistrationSerializer(serializers.ModelSerializer):
         model = CodeModel
         fields = ['email']
 
+    def validate_email(self, value):
+        if CustomUser.objects.filter(email=value).exists():
+            raise serializers.ValidationError("This email is already in use.")
+        return value
+
 
 class RegistrationValidationSerializer(serializers.ModelSerializer):
     code = serializers.CharField(write_only=True)
@@ -23,7 +28,8 @@ class RegistrationValidationSerializer(serializers.ModelSerializer):
         model = CustomUser
         fields = ['username', 'email', 'password', 'password_repeat', 'first_name', 'last_name', 'code']
         extra_kwargs = {
-            'password': {'write_only': True}
+            'password': {'write_only': True},
+            'email': {'validators': []},
         }
 
     def validate(self, data):
@@ -41,21 +47,25 @@ class RegistrationValidationSerializer(serializers.ModelSerializer):
 
         return data
 
-    def create(self, validated_data):
-        # Remove extra fields
-        validated_data.pop('code')
-        validated_data.pop('password_repeat')
+    def update(self, instance, validated_data):
+        # Clean up
+        validated_data.pop('code', None)
+        validated_data.pop('password_repeat', None)
+        password = validated_data.pop('password', None)
 
-        password = validated_data.pop('password')
+        # Set all other fields
+        for attr, value in validated_data.items():
+            setattr(instance, attr, value)
 
-        user = CustomUser.objects.create(**validated_data)
-        user.set_password(password)
-        user.save()
+        if password:
+            instance.set_password(password)
 
-        # Clean up the code
-        CodeModel.objects.filter(email=user.email).delete()
+        instance.save()
 
-        return user
+        # Delete used code
+        CodeModel.objects.filter(email=instance.email).delete()
+
+        return instance
 
 
 class PasswordResetSerializer(serializers.ModelSerializer):

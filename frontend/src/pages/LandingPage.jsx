@@ -1,6 +1,5 @@
-import Recipes from "../components/Recipes/SingleRecipe/Recipe";
-import Cookbooks from "../components/Cookbooks/SingleCookbook/Cookbook";
-
+import Recipes from "../components/Recipes/RecipesContainer/Recipes";
+import Cookbooks from "../components/Cookbooks/CookbooksContainer/Cookbooks";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -8,7 +7,7 @@ import { fetchPublicRecipes } from "../store/slice/recipeSlice";
 import { fetchPublicCookbooks } from "../store/slice/cookbookSlice";
 
 export default function LandingPage() {
-  const { items: recipes, status: recipesStatus } = useSelector(
+  const { status: recipesStatus } = useSelector(
     (state) => state.recipes
   );
   const { items: cookbooks, status: cookbooksStatus } = useSelector(
@@ -25,13 +24,14 @@ export default function LandingPage() {
 
   return (
     <div className="paging">
-      <div>
-        
-        {recipesStatus === "loading" && <p>Loading recipes...</p>}
+      <Recipes >
+        <div>{recipesStatus === "loading" && <p>Loading recipes...</p>}</div>
+        </Recipes>
+      <Cookbooks cookbooks={cookbooks}>
+        <div>
         {cookbooksStatus === "loading" && <p>Loading cookbooks...</p>}
-      </div>
-      <Recipes recipes={recipes} />
-      <Cookbooks cookbooks={cookbooks} />
+        </div>
+      </Cookbooks>
     </div>
   );
 }

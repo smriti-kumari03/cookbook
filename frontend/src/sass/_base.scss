@@ -7,6 +7,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: 'Roboto', sans-serif;
+    border-radius: 5px;
 }
 
 body {
@@ -28,7 +29,32 @@ body {
         padding: 5px 15px;
         background: rgba(93, 88, 88, 0.9);
         font-weight: 300;
+        cursor: pointer;
     }
+
+.main-title{
+    width: 100%;
+    text-align: center;
+    padding: 15px 0px 15px 0px;
+    position: sticky;
+    top: 0;
+    background-color:aliceblue;
+}
 .paging{
+    display: flex;
+    position: relative;
+    top: 0px;
     height: 100%;
 }
+.login{
+        background-color: aliceblue;
+        margin: 5px 15px;
+        border-radius: 25px;
+        padding: 10px 40px;
+        text-decoration: none;
+        font-weight: 700;
+        color: black;
+        border: none;
+        font-size: medium;
+        cursor: pointer;
+    }

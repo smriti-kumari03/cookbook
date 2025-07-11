@@ -1,9 +1,11 @@
 from rest_framework import serializers
+from cookbook.models import Cookbook
 from recipe.models import Recipe, RecipeIngredient
 from category.serializer import DietaryCategoryFlexibleField, FoodStyleFlexibleField
 from ingredient.models import Ingredient
 
 from customUser.serializer import CustomUserSerializer
+
 from cookbook.basic_serializer import BasicCookbookSerializer
 
 
@@ -51,7 +53,16 @@ class RecipeSerializer(serializers.ModelSerializer):
     food_styles_output = serializers.SerializerMethodField(read_only=True)
 
     user = CustomUserSerializer(read_only=True)
-    cookbooks = BasicCookbookSerializer(many=True)
+    cookbooks = serializers.PrimaryKeyRelatedField(
+        queryset=Cookbook.objects.all(), many=True
+    )
+    # still return full cookbook data on output under a different field
+    cookbooks_output = BasicCookbookSerializer(source='cookbooks', many=True, read_only=True)
+    image = serializers.ImageField(required=False, allow_null=True)
+    image_url = serializers.URLField(
+        required=False, allow_blank=True, allow_null=True, write_only=True
+    )
+    image_url_display = serializers.SerializerMethodField()
 
     class Meta:
         model = Recipe
@@ -59,7 +70,8 @@ class RecipeSerializer(serializers.ModelSerializer):
             'id', 'title', 'description', 'difficulty', 'user',
             'dietary_categories', 'food_styles',  # for input
             'dietary_categories_output', 'food_styles_output',  # for output
-            'cookbooks', 'recipe_ingredients', 'created', 'updated'
+            'cookbooks', 'cookbooks_output', 'recipe_ingredients', 'created', 'updated',
+            'image', 'image_url', 'image_url_display'
         ]
 
     def create(self, validated_data):
@@ -93,6 +105,14 @@ class RecipeSerializer(serializers.ModelSerializer):
             {"id": style.id, "name": style.name, "description": style.description}
             for style in instance.food_styles.all()
         ]
+
+    def get_image_url_display(self, obj):
+        request = self.context.get('request')
+        if obj.image and hasattr(obj.image, 'url'):
+            return request.build_absolute_uri(obj.image.url)
+        elif obj.image_url:
+            return obj.image_url
+        return None
 
 
 """
