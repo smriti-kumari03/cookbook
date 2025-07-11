@@ -4,6 +4,7 @@ import '../sass/main.scss'
 import ProtectedRoutes from './ProtectedRoutes'
 import NotFound from '../pages/NotFound'
 
+
 /* authentication possible routes */
 /* 
 import AuthenticationLayout from '../components/AuthComp/AutenthicationLayout.jsx'
@@ -25,7 +26,7 @@ import ForgotPassword from '../components/ForgotPassword/ForgotPassword.jsx'
 import ForgotCongrats from '../components/ForgotPassword/ForgotCongrats.jsx'
 import ResetPassword from '../components/ResetPassword/ResetPassword.jsx'
 
-
+import RecipePage from '../pages/RecipePage.jsx'
 import CreateRecipePage from '../pages/CreateRecipePage'
 import CreateCookbookPage from '../pages/CreateCookbookPage.jsx'
 
@@ -36,6 +37,7 @@ const PageRoutes = () => {
       <Routes>
         <Route path="/" element={<GeneralLayout />}>
           <Route path='' element={<LandingPage/>}/>
+          <Route path='recipe' element={<RecipePage/>}/>
           <Route path="/recipes/create" element={<CreateRecipePage />} /> {/* eventually to move into protected routes */}
           <Route path="/cookbooks/create" element={<CreateCookbookPage />} /> {/* eventually to move into protected routes */}
 

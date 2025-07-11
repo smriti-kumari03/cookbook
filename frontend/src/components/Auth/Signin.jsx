@@ -1,26 +1,49 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import './signin.scss';
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate, Link } from "react-router-dom";
+import api from "../../axios/api";
+import { loginUser } from "../../store/slice/authSlice";
+import "./signin.scss";
 
 export default function Signin() {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
-    e.preventDefault(); // prevent page reload
-    console.log('Email:', email);
-    console.log('Password:', password);
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
 
-    // TODO: Replace this with real sign-in logic
-    // Example:
-    // authService.login(email, password).then(...).catch(...);
+    try {
+      const response = await api.post("/auth/token/", {
+        email,
+        password,
+      });
+
+      const { access, refresh, user } = response.data;
+
+      dispatch(
+        loginUser({
+          user,
+          accessToken: access,
+          refreshToken: refresh,
+        })
+      );
+
+      navigate("/");
+    } catch (err) {
+      console.error(err);
+      setError("Invalid email or password.");
+    }
   };
 
   return (
     <div className="signin-wrapper">
       <div className="signin-top">
         <p>
-          Don’t have an account?{' '}
+          Don’t have an account?{" "}
           <Link to="/auth/signup" className="signup-link">
             Sign up
           </Link>
@@ -35,7 +58,6 @@ export default function Signin() {
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder=" "
           required
         />
 
@@ -44,9 +66,10 @@ export default function Signin() {
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          placeholder=" "
           required
         />
+
+        {error && <p style={{ color: "red" }}>{error}</p>}
 
         <button type="submit">Sign In</button>
 

@@ -24,13 +24,14 @@ export default function LandingPage() {
 
   return (
     <div className="paging">
-      <div>
-        
-        {recipesStatus === "loading" && <p>Loading recipes...</p>}
+      <Recipes recipes={recipes} >
+        <div>{recipesStatus === "loading" && <p>Loading recipes...</p>}</div>
+        </Recipes>
+      <Cookbooks cookbooks={cookbooks}>
+        <div>
         {cookbooksStatus === "loading" && <p>Loading cookbooks...</p>}
-      </div>
-      <Recipes recipes={recipes} />
-      <Cookbooks cookbooks={cookbooks} />
+        </div>
+      </Cookbooks>
     </div>
   );
 }
