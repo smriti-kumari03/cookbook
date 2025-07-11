@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-
 import { fetchIngredients } from "../store/slice/ingredientSlice";
 import { fetchDietaryCategories } from "../store/slice/dietaryCategorySlice";
 import { fetchFoodStyles } from "../store/slice/foodStyleSlice";
@@ -15,16 +14,14 @@ export default function CreateRecipePage() {
   /* const token = localStorage.getItem("accessToken"); */
   const dispatch = useDispatch();
 
-
   useEffect(() => {
     dispatch(fetchIngredients());
     dispatch(fetchFoodStyles());
     dispatch(fetchDietaryCategories());
     dispatch(fetchPublicCookbooks()); // se ne hai uno
   }, [dispatch]);
-  
 
-  const [AIDescription, setAIDescription] = useState("")
+  const [AIDescription, setAIDescription] = useState("");
 
   const [formData, setFormData] = useState({
     title: "",
@@ -172,7 +169,7 @@ export default function CreateRecipePage() {
         image_url: "",
       });
       dispatch(fetchPublicRecipes());
-      /* navigate("/") */
+      console.log(result)
     } catch (err) {
       console.error(err);
       setCreateStatus("error");
@@ -202,7 +199,7 @@ export default function CreateRecipePage() {
 
       // Ricostruiamo recipe_ingredients
       const ingredientsToUse = data.recipe_ingredients.map((item, index) => ({
-        id: index, 
+        id: index,
         name: item.ingredient.name,
         quantity: item.quantity,
       }));
@@ -249,9 +246,8 @@ export default function CreateRecipePage() {
 
   return (
     <div className="create-recipe-page">
+      <h1 id="main-title">Create a New Recipe</h1>
       <div className="form-grid">
-        <h1>Create a New Recipe</h1>
-
         {/* TITLE */}
         <section className="form-section">
           <label htmlFor="title"> Recipe Name</label>
@@ -265,7 +261,7 @@ export default function CreateRecipePage() {
         </section>
 
         <section className="form-section">
-          <label htmlFor="description">Descibe the step of your recipe</label>
+          <label htmlFor="description">Describe the step of your recipe</label>
           <textarea
             value={formData.description}
             onChange={(e) =>
@@ -410,7 +406,18 @@ export default function CreateRecipePage() {
 
         {/* UPLOAD IMAGE */}
         <section className="form-section upload-image">
-          <label htmlFor="imageUpload">Upload an image:</label>
+          <label htmlFor="imageUpload">
+            Upload an image or{" "}
+            {isGeneratingImage && (
+              <>
+                <div className="spinner"></div>
+                <span>Generating image...</span>
+              </>
+            )}
+            <button type="button" onClick={generateImageWithAI}>
+              Generate Image with AI
+            </button>
+          </label>
           <input
             id="imageUpload"
             type="file"
@@ -426,29 +433,14 @@ export default function CreateRecipePage() {
           )}
         </section>
 
-        {/* GENERATE IMAGE */}
-        <section className="form-section ai-section">
-          {isGeneratingImage && (
-            <>
-              <div className="spinner"></div>
-              <span>Generating image...</span>
-            </>
-          )}
-          <button type="button" onClick={generateImageWithAI}>
-            Generate Image with AI
-          </button>
-        </section>
-
         {/* GENERATE RECIPE */}
         <section className="form-section ai-text">
           <label>Generate recipe with AI:</label>
           <textarea
-          value={AIDescription}
-          onChange={(e) =>
-            setAIDescription(e.target.value)
-          }
-          placeholder="Description...">
-          </textarea>
+            value={AIDescription}
+            onChange={(e) => setAIDescription(e.target.value)}
+            placeholder="Description..."
+          ></textarea>
           {isGeneratingRecipe && (
             <>
               <div className="spinner"></div>
@@ -459,24 +451,23 @@ export default function CreateRecipePage() {
             Generate Recipe with AI
           </button>
         </section>
-
-        {/* SAVE */}
-        <section className="form-section">
-          <button
-            disabled={!validateRecipeForm() || createStatus === "loading"}
-            onClick={handleSave}
-          >
-            {createStatus === "loading" ? "Saving..." : "SAVE"}
-          </button>
-
-          {createStatus === "success" && (
-            <p className="success-message">Recipe successfully created!</p>
-          )}
-          {createStatus === "error" && (
-            <p className="error-message">Error: {errorMessage}</p>
-          )}
-        </section>
       </div>
+      <section className="save-wrapper">
+        <button
+          disabled={!validateRecipeForm() || createStatus === "loading"}
+          onClick={handleSave}
+          className="save-button"
+        >
+          {createStatus === "loading" ? "Saving..." : "SAVE"}
+        </button>
+
+        {createStatus === "success" && (
+          <p className="success-message">Recipe successfully created!</p>
+        )}
+        {createStatus === "error" && (
+          <p className="error-message">Error: {errorMessage}</p>
+        )}
+      </section>
     </div>
   );
 }
