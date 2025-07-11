@@ -28,6 +28,7 @@ import ResetPassword from '../components/ResetPassword/ResetPassword.jsx'
 
 import RecipePage from '../pages/RecipePage.jsx'
 import CreateRecipePage from '../pages/CreateRecipePage'
+import CreateCookbookPage from '../pages/CreateCookbookPage.jsx'
 
 
 const PageRoutes = () => {
@@ -38,6 +39,8 @@ const PageRoutes = () => {
           <Route path='' element={<LandingPage/>}/>
           <Route path='recipe' element={<RecipePage/>}/>
           <Route path="/recipes/create" element={<CreateRecipePage />} /> {/* eventually to move into protected routes */}
+          <Route path="/cookbooks/create" element={<CreateCookbookPage />} /> {/* eventually to move into protected routes */}
+
         </Route>
         <Route path='/auth' element={<AuthLayout/>}>
               <Route path='login' element={<Signin />} />

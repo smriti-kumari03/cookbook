@@ -32,8 +32,8 @@ const recipeSlice = createSlice({
   },
   reducers: {},
   extraReducers: (builder) => {
+    
     /* GET /recipes/ */
-
     builder
       .addCase(fetchPublicRecipes.pending, (state) => {
         state.fetchStatus = "loading";
@@ -48,7 +48,6 @@ const recipeSlice = createSlice({
       });
 
     /* POST /recipes/create/ */
-
     builder
       .addCase(createRecipe.pending, (state) => {
         state.createStatus = "loading";

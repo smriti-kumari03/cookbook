@@ -11,6 +11,9 @@ import { createIngredient } from "../store/slice/ingredientSlice";
 import api from "../axios/api";
 
 export default function CreateRecipePage() {
+  /* const token = localStorage.getItem("accessToken"); */
+  const token =
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNjE3NTU0LCJpYXQiOjE3NTIxODU1NTQsImp0aSI6IjYxOWNiZjFmNzRhNTQzMmVhNjdlZThiNGM3NGI1Y2RmIiwidXNlcl9pZCI6NX0.xpLOgdlS30Bty3GyqEHx-HsmCuxJlPlH9r2H4MI7_64";
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -38,6 +41,7 @@ export default function CreateRecipePage() {
   const [errorMessage, setErrorMessage] = useState("");
 
   const [isGeneratingImage, setIsGeneratingImage] = useState(false);
+  const [isGeneratingRecipe, setIsGeneratingRecipe] = useState(false);
 
   const allIngredients = useSelector((state) => state.ingredients.list || []);
   const foodStyles = useSelector((state) => state.foodStyles?.list || []);
@@ -45,7 +49,6 @@ export default function CreateRecipePage() {
     (state) => state.dietaryCategories?.list || []
   );
   const cookbooks = useSelector((state) => state.cookbooks.items || []);
-  /*   const user = useSelector((state) => state.user.user); */
 
   const filteredIngredients = allIngredients.filter((ing) =>
     ing.name.toLowerCase().includes(ingredientSearch.toLowerCase())
@@ -104,8 +107,7 @@ export default function CreateRecipePage() {
         {
           headers: {
             "Content-Type": "application/json",
-            Authorization:
-              "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNjE3NTU0LCJpYXQiOjE3NTIxODU1NTQsImp0aSI6IjYxOWNiZjFmNzRhNTQzMmVhNjdlZThiNGM3NGI1Y2RmIiwidXNlcl9pZCI6NX0.xpLOgdlS30Bty3GyqEHx-HsmCuxJlPlH9r2H4MI7_64",
+            Authorization: `Bearer ${token}`,
           },
         }
       );
@@ -138,7 +140,7 @@ export default function CreateRecipePage() {
         return {
           title: cookbook.title,
           description: cookbook.description || "",
-          // user: cookbook.user  <-- solo se richiesto
+          // user: cookbook.user
         };
       }),
       recipe_ingredients: formData.ingredientsToUse.map((ing) => ({
@@ -152,7 +154,7 @@ export default function CreateRecipePage() {
     setErrorMessage("");
 
     try {
-      console.log("📦 PAYLOAD to submit:", payload);
+      console.log("PAYLOAD to submit:", payload);
       /* const result = await dispatch(createRecipe(payload)).unwrap(); */
       /* setCreateStatus("success"); */
       setFormData({
@@ -170,6 +172,72 @@ export default function CreateRecipePage() {
       console.error(err);
       setCreateStatus("error");
       setErrorMessage(err?.detail || "Something went wrong");
+    }
+  };
+
+  const generateRecipeWithAI = async () => {
+    const prompt = formData.title || "a dish";
+
+    try {
+      setIsGeneratingRecipe(true);
+      const response = await api.post(
+        "ai/generate-recipe/",
+        {
+          user_prompt: prompt,
+          ingredients: formData.ingredientsToUse.map((ing) => ing.name),
+          food_styles: formData.selectedFoodStyles.map((id) => {
+            const style = foodStyles.find((fs) => fs.id === id);
+            return style?.name;
+          }),
+          dietary_categories: formData.selectedDietaryCategories.map((id) => {
+            const cat = dietaryCategories.find((dc) => dc.id === id);
+            return cat?.name;
+          }),
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data = response.data;
+
+      // Ricostruiamo recipe_ingredients
+      const ingredientsToUse = data.recipe_ingredients.map((item, index) => ({
+        id: index, // temporaneo se non abbiamo ID reali
+        name: item.ingredient.name,
+        quantity: item.quantity,
+      }));
+
+      // Ricostruiamo dietary/food category ID da name
+      const dietaryCategoryIds = data.dietary_categories
+        .map((dc) => {
+          const match = dietaryCategories.find((cat) => cat.name === dc.name);
+          return match?.id;
+        })
+        .filter(Boolean);
+
+      const foodStyleIds = data.food_styles
+        .map((fs) => {
+          const match = foodStyles.find((style) => style.name === fs.name);
+          return match?.id;
+        })
+        .filter(Boolean);
+
+      setFormData((prev) => ({
+        ...prev,
+        title: data.title,
+        description: data.description,
+        difficulty: data.difficulty,
+        ingredientsToUse,
+        dietary_categories: dietaryCategoryIds,
+        food_styles: foodStyleIds,
+      }));
+      setIsGeneratingRecipe(false);
+    } catch (err) {
+      console.error("AI Recipe generation failed:", err);
+      setErrorMessage("AI Recipe generation failed");
     }
   };
 
@@ -363,16 +431,30 @@ export default function CreateRecipePage() {
 
         {/* GENERATE IMAGE */}
         <section className="form-section ai-section">
-          {isGeneratingImage && <div className="spinner"></div>}
+          {isGeneratingImage && (
+            <>
+              <div className="spinner"></div>
+              <span>Generating image...</span>
+            </>
+          )}
           <button type="button" onClick={generateImageWithAI}>
             Generate Image with AI
           </button>
         </section>
 
+        {/* GENERATE RECIPE */}
         <section className="form-section ai-text">
           <label>Generate recipe with AI:</label>
           <textarea placeholder="Description..."></textarea>
-          <button>Send</button>
+          {isGeneratingRecipe && (
+            <>
+              <div className="spinner"></div>
+              <span>Generating recipe...</span>
+            </>
+          )}
+          <button type="button" onClick={generateRecipeWithAI}>
+            Generate Recipe with AI
+          </button>
         </section>
 
         {/* SAVE */}
@@ -385,7 +467,7 @@ export default function CreateRecipePage() {
           </button>
 
           {createStatus === "success" && (
-            <p className="success-message">Recipe successfully created! ✅</p>
+            <p className="success-message">Recipe successfully created!</p>
           )}
           {createStatus === "error" && (
             <p className="error-message">Error: {errorMessage}</p>
