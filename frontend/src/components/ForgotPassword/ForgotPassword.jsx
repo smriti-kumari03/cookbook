@@ -1,24 +1,31 @@
-import './ForgotPassword.scss';
-import { useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import "./ForgotPassword.scss";
+import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import api from "../../axios/api";
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
-    // Optionally: Trigger API call here before navigating
+    try {
+      await api.post("/auth/password-reset/", { email });
 
-    // Redirect to forgot-congrats and pass email via state
-    navigate('/auth/congrats', { state: { email } });
+      navigate("/auth/congrats", { state: { email } });
+    } catch (err) {
+      console.error(err);
+      setError("Could not send reset email. Check address.");
+    }
   };
 
   return (
     <div className="forgot-password-container">
       <form className="forgot-password-form" onSubmit={handleSubmit}>
-        <h2></h2>
+        <h2>Forgot Password</h2>
 
         <label htmlFor="email">Email</label>
         <input
@@ -29,6 +36,8 @@ export default function ForgotPassword() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
         />
+
+        {error && <p style={{ color: "red" }}>{error}</p>}
 
         <button type="submit">Send Reset Link</button>
       </form>
