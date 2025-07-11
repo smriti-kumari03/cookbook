@@ -102,16 +102,7 @@ export default function CreateRecipePage() {
     setIsGeneratingImage(true);
 
     try {
-      const response = await api.post(
-        "ai/generate-image/",
-        { prompt },
-        {
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+      const response = await api.post("ai/generate-image/", { prompt });
 
       const data = response.data;
 
@@ -254,9 +245,8 @@ export default function CreateRecipePage() {
 
   return (
     <div className="create-recipe-page">
+      <h1 id="main-title">Create a New Recipe</h1>
       <div className="form-grid">
-        <h1>Create a New Recipe</h1>
-
         {/* TITLE */}
         <section className="form-section">
           <label htmlFor="title"> Recipe Name</label>
@@ -270,7 +260,7 @@ export default function CreateRecipePage() {
         </section>
 
         <section className="form-section">
-          <label htmlFor="description">Descibe the step of your recipe</label>
+          <label htmlFor="description">Describe the step of your recipe</label>
           <textarea
             value={formData.description}
             onChange={(e) =>
@@ -415,7 +405,18 @@ export default function CreateRecipePage() {
 
         {/* UPLOAD IMAGE */}
         <section className="form-section upload-image">
-          <label htmlFor="imageUpload">Upload an image:</label>
+          <label htmlFor="imageUpload">
+            Upload an image or{" "}
+            {isGeneratingImage && (
+              <>
+                <div className="spinner"></div>
+                <span>Generating image...</span>
+              </>
+            )}
+            <button type="button" onClick={generateImageWithAI}>
+              Generate Image with AI
+            </button>
+          </label>
           <input
             id="imageUpload"
             type="file"
@@ -429,19 +430,6 @@ export default function CreateRecipePage() {
               style={{ width: "200px", marginTop: "10px", borderRadius: "8px" }}
             />
           )}
-        </section>
-
-        {/* GENERATE IMAGE */}
-        <section className="form-section ai-section">
-          {isGeneratingImage && (
-            <>
-              <div className="spinner"></div>
-              <span>Generating image...</span>
-            </>
-          )}
-          <button type="button" onClick={generateImageWithAI}>
-            Generate Image with AI
-          </button>
         </section>
 
         {/* GENERATE RECIPE */}
@@ -462,24 +450,23 @@ export default function CreateRecipePage() {
             Generate Recipe with AI
           </button>
         </section>
-
-        {/* SAVE */}
-        <section className="form-section">
-          <button
-            disabled={!validateRecipeForm() || createStatus === "loading"}
-            onClick={handleSave}
-          >
-            {createStatus === "loading" ? "Saving..." : "SAVE"}
-          </button>
-
-          {createStatus === "success" && (
-            <p className="success-message">Recipe successfully created!</p>
-          )}
-          {createStatus === "error" && (
-            <p className="error-message">Error: {errorMessage}</p>
-          )}
-        </section>
       </div>
+      <section className="save-wrapper">
+        <button
+          disabled={!validateRecipeForm() || createStatus === "loading"}
+          onClick={handleSave}
+          className="save-button"
+        >
+          {createStatus === "loading" ? "Saving..." : "SAVE"}
+        </button>
+
+        {createStatus === "success" && (
+          <p className="success-message">Recipe successfully created!</p>
+        )}
+        {createStatus === "error" && (
+          <p className="error-message">Error: {errorMessage}</p>
+        )}
+      </section>
     </div>
   );
 }
