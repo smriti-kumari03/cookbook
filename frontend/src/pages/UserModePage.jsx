@@ -8,11 +8,9 @@ import { useNavigate } from "react-router-dom";
 export default function UserPage () {
     const [cookbooks, setBooks] = useState(null)
     const [recipes, setRecipes] = useState(null)
-<<<<<<< HEAD
-    const [url, setUrl] = useState('https://g2-cookbook.propulsion-learn.ch/backend/api/recipes/?limit=10&offset=100')
-=======
-    const [url, setUrl] = useState('https://g2-cookbook.propulsion-learn.ch/backend/api/recipes/')
->>>>>>> fe3bceac8ecff81d917328deb457f4a7a39682ea
+
+    const [url, setUrl] = useState('https://g2-cookbook.propulsion-learn.ch/backend/api/recipes/?limit=100&offset=0')
+
     const [nextUrl, setNextUrl] = useState(null)
     const [lastUrl, setLastUrl] = useState(null)
     const {me} = useParams()
