@@ -36,7 +36,7 @@ export default function Header() {
         </h2>
         {token && user ? (
           <>
-            <h2 className="message">Hello, {user.username}</h2>
+            <h2 className="message" onClick={() => navigate(`/user/${user.username}`)}>Hello, {user.username}</h2>
             <button className="login" onClick={handleLogout}>
               Logout
             </button>
