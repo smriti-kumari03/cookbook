@@ -8,7 +8,9 @@ import { useNavigate } from "react-router-dom";
 export default function UserPage () {
     const [cookbooks, setBooks] = useState(null)
     const [recipes, setRecipes] = useState(null)
-    const [url, setUrl] = useState('https://g2-cookbook.propulsion-learn.ch/backend/api/recipes/')
+
+    const [url, setUrl] = useState('https://g2-cookbook.propulsion-learn.ch/backend/api/recipes/?limit=100&offset=0')
+
     const [nextUrl, setNextUrl] = useState(null)
     const [lastUrl, setLastUrl] = useState(null)
     const {me} = useParams()
@@ -21,7 +23,7 @@ export default function UserPage () {
             setNextUrl(response.data.next)
             setLastUrl(response.data.previous)
         });
-        axios.get('https://g2-cookbook.propulsion-learn.ch/backend/api/cookbooks/')
+        axios.get('https://g2-cookbook.propulsion-learn.ch/backend/api/cookbooks/?limit=100&offset=0')
         .then((response)=>{
             setBooks(response.data.results.filter((cookbook)=>cookbook.user.username === me))
         })
