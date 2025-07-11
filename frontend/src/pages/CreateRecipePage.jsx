@@ -125,8 +125,18 @@ export default function CreateRecipePage() {
       title: formData.title,
       description: formData.description,
       difficulty: formData.difficulty,
-      dietary_categories: formData.selectedDietaryCategories,
-      food_styles: formData.selectedFoodStyles,
+      dietary_categories: formData.selectedDietaryCategories.map((val) => {
+        const cat = dietaryCategories.find((c) => c.id === val);
+        return cat
+          ? cat.id
+          : { name: val.name || val, description: val.description || "" };
+      }),
+      food_styles: formData.selectedFoodStyles.map((val) => {
+        const style = foodStyles.find((s) => s.id === val);
+        return style
+          ? style.id
+          : { name: val.name || val, description: val.description || "" };
+      }),
       cookbooks: formData.selectedCookbooks.map((id) => {
         return id;
         /*const cookbook = cookbooks.find((cb) => cb.id === id);
@@ -204,19 +214,15 @@ export default function CreateRecipePage() {
       }));
 
       // Ricostruiamo dietary/food category ID da name
-      const dietaryCategoryIds = data.dietary_categories
-        .map((dc) => {
-          const match = dietaryCategories.find((cat) => cat.name === dc.name);
-          return match?.id;
-        })
-        .filter(Boolean);
+      const dietaryCategoryObjects = data.dietary_categories.map((dc) => ({
+        name: dc.name,
+        description: dc.description || "",
+      }));
 
-      const foodStyleIds = data.food_styles
-        .map((fs) => {
-          const match = foodStyles.find((style) => style.name === fs.name);
-          return match?.id;
-        })
-        .filter(Boolean);
+      const foodStyleObjects = data.food_styles.map((fs) => ({
+        name: fs.name,
+        description: fs.description || "",
+      }));
 
       setFormData((prev) => ({
         ...prev,
@@ -224,8 +230,8 @@ export default function CreateRecipePage() {
         description: data.description,
         difficulty: data.difficulty,
         ingredientsToUse,
-        dietary_categories: dietaryCategoryIds,
-        food_styles: foodStyleIds,
+        selectedDietaryCategories: dietaryCategoryObjects,
+        selectedFoodStyles: foodStyleObjects,
       }));
       setIsGeneratingRecipe(false);
     } catch (err) {
