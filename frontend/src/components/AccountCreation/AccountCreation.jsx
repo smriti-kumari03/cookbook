@@ -1,32 +1,47 @@
-import { useState } from 'react';
-import './AccountCreation.scss';
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../../axios/api";
+import "./AccountCreation.scss";
 
 export default function AccountCreation() {
-  const [code, setCode] = useState('');
-  const [username, setUsername] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [repeatPassword, setRepeatPassword] = useState('');
+  const [code, setCode] = useState("");
+  const [username, setUsername] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [repeatPassword, setRepeatPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
 
     if (password !== repeatPassword) {
-      alert("Passwords do not match");
+      setError("Passwords do not match");
       return;
     }
 
-    console.log("Validation Code:", code);
-    console.log("Username:", username);
-    console.log("Email:", email);
-    console.log("Password:", password);
-    // TODO: Replace with API call for account creation
+    try {
+      await api.patch("/auth/registration/validation/", {
+        code,
+        username,
+        email,
+        password,
+        password_repeat: repeatPassword,
+      });
+
+      navigate("/auth/login");
+    } catch (err) {
+      console.error(err);
+      setError("Could not create account. Check your code or try again.");
+    }
   };
 
   return (
     <div className="account-creation-container">
       <form className="account-creation-form" onSubmit={handleSubmit}>
-        <h2></h2>
+        <h2>Create Your Account</h2>
 
         <label htmlFor="code">Validation Code</label>
         <input
@@ -87,6 +102,8 @@ export default function AccountCreation() {
             />
           </div>
         </div>
+
+        {error && <p style={{ color: "red" }}>{error}</p>}
 
         <button type="submit">Create Account</button>
       </form>
