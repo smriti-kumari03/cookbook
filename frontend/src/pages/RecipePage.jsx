@@ -66,7 +66,7 @@ export default function RecipePage() {
                             <div>Updated: {new Date(recipe.updated).toLocaleDateString()}</div>
                             {recipe.cookbooks.length > 0 && <div>
                                 <b>Cookbooks: </b>{recipe.cookbooks.map((cookbook)=>(
-                                    <span key={cookbook.id}>{cookbook.title}, </span>
+                                    <span key={cookbook.id}>♠ {cookbook.title} </span>
                                 ))}
                                 </div>}
                             </div>
@@ -84,12 +84,12 @@ export default function RecipePage() {
                     <div className="middle-lower-recipe">
                     {recipe.dietary_categories_output.length > 0 && <div>
                                 <b>Category: </b>{recipe.dietary_categories_output.map((category)=>(
-                                    <span key={category.id}>{category.name}, </span>
+                                    <span key={category.id}>♠ {category.name} </span>
                                 ))}
                                 </div>}<br/>
                     {recipe.food_styles_output.length > 0 && <div>
                                 <b>Food Style: </b>{recipe.food_styles_output.map((style)=>(
-                                    <span key={style.id}>{style.name}, </span>
+                                    <span key={style.id}>♠ {style.name} </span>
                                 ))}
                                 </div>}
                             </div>
