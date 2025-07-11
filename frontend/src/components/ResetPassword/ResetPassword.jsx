@@ -1,24 +1,56 @@
-import './ResetPassword.scss';
-import { useState } from 'react';
+import "./ResetPassword.scss";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import api from "../../axios/api";
 
 export default function ResetPassword() {
-  const [validationCode, setValidationCode] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [validationCode, setValidationCode] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e) => {
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setError("");
+
     if (password !== confirmPassword) {
-      alert('Passwords do not match!');
+      setError("Passwords do not match!");
       return;
     }
-    alert('Password reset successful!');
+
+    try {
+      await api.post("/auth/password-reset/validation/", {
+        email,
+        code: validationCode,
+        password,
+        password_repeat: confirmPassword,
+      });
+
+      navigate("/auth/login");
+    } catch (err) {
+      console.error(err);
+      setError("Failed to reset password. Check code or try again.");
+    }
   };
 
   return (
     <div className="auth-container">
       <div className="auth-right">
         <form className="form" onSubmit={handleSubmit}>
+          <div className="input-group">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
           <div className="input-group">
             <label htmlFor="code">Validation Code</label>
             <input
@@ -53,6 +85,8 @@ export default function ResetPassword() {
               />
             </div>
           </div>
+
+          {error && <p style={{ color: "red" }}>{error}</p>}
 
           <button className="submit-btn" type="submit">
             Set a New Password
