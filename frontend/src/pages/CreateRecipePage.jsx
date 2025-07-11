@@ -11,7 +11,8 @@ import { createRecipe } from "../store/slice/recipeSlice";
 import api from "../axios/api";
 
 export default function CreateRecipePage() {
-  /* const token = localStorage.getItem("accessToken"); */
+  const token = localStorage.getItem("access-token");
+  //const token ="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzUyNjE3NTU0LCJpYXQiOjE3NTIxODU1NTQsImp0aSI6IjYxOWNiZjFmNzRhNTQzMmVhNjdlZThiNGM3NGI1Y2RmIiwidXNlcl9pZCI6NX0.xpLOgdlS30Bty3GyqEHx-HsmCuxJlPlH9r2H4MI7_64";
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -20,8 +21,6 @@ export default function CreateRecipePage() {
     dispatch(fetchDietaryCategories());
     dispatch(fetchPublicCookbooks()); // se ne hai uno
   }, [dispatch]);
-
-  const [AIDescription, setAIDescription] = useState("");
 
   const [formData, setFormData] = useState({
     title: "",
@@ -42,6 +41,8 @@ export default function CreateRecipePage() {
 
   const [isGeneratingImage, setIsGeneratingImage] = useState(false);
   const [isGeneratingRecipe, setIsGeneratingRecipe] = useState(false);
+
+  const [aiPrompt, setAiPrompt] = useState("");
 
   const allIngredients = useSelector((state) => state.ingredients.list || []);
   const foodStyles = useSelector((state) => state.foodStyles?.list || []);
@@ -126,26 +127,17 @@ export default function CreateRecipePage() {
       difficulty: formData.difficulty,
       dietary_categories: formData.selectedDietaryCategories,
       food_styles: formData.selectedFoodStyles,
-      /* cookbooks: formData.selectedCookbooks.map((id) => ({ id })), */
       cookbooks: formData.selectedCookbooks.map((id) => {
-        const cb = cookbooks.find((c) => c.id === id);
-        return {
-          id: cb.id,
-          title: cb.title,
-          description: cb.description,
-          user: cb.user,
-        };
-      }),
-      /* cookbooks: formData.selectedCookbooks.map((id) => {
-        const cookbook = cookbooks.find((cb) => cb.id === id);
+        return id;
+        /*const cookbook = cookbooks.find((cb) => cb.id === id);
         return {
           title: cookbook.title,
           description: cookbook.description || "",
-          user: cookbook.user,
-        };
-      }), */
+          // user: cookbook.user
+        };*/
+      }),
       recipe_ingredients: formData.ingredientsToUse.map((ing) => ({
-        ingredient: ing.id,
+        ingredient: ing.id ? ing.id : { name: ing.name },
         quantity: ing.quantity,
       })),
       image_url: formData.image_url,
@@ -156,7 +148,7 @@ export default function CreateRecipePage() {
 
     try {
       console.log("PAYLOAD to submit:", payload);
-      const result = await dispatch(createRecipe(payload));
+      const result = await dispatch(createRecipe(payload)).unwrap();
       setCreateStatus("success");
       setFormData({
         title: "",
@@ -169,7 +161,6 @@ export default function CreateRecipePage() {
         image_url: "",
       });
       dispatch(fetchPublicRecipes());
-      console.log(result)
     } catch (err) {
       console.error(err);
       setCreateStatus("error");
@@ -178,28 +169,36 @@ export default function CreateRecipePage() {
   };
 
   const generateRecipeWithAI = async () => {
-    const prompt = AIDescription;
+    const prompt = aiPrompt.trim() || "a dish";
 
     try {
       setIsGeneratingRecipe(true);
-      const response = await api.post("ai/generate-recipe/", {
-        user_prompt: prompt,
-        ingredients: formData.ingredientsToUse.map((ing) => ing.name),
-        food_styles: formData.selectedFoodStyles.map((id) => {
-          const style = foodStyles.find((fs) => fs.id === id);
-          return style?.name;
-        }),
-        dietary_categories: formData.selectedDietaryCategories.map((id) => {
-          const cat = dietaryCategories.find((dc) => dc.id === id);
-          return cat?.name;
-        }),
-      });
+      const response = await api.post(
+        "ai/generate-recipe/",
+        {
+          user_prompt: prompt,
+          ingredients: formData.ingredientsToUse.map((ing) => ing.name),
+          food_styles: formData.selectedFoodStyles.map((id) => {
+            const style = foodStyles.find((fs) => fs.id === id);
+            return style?.name;
+          }),
+          dietary_categories: formData.selectedDietaryCategories.map((id) => {
+            const cat = dietaryCategories.find((dc) => dc.id === id);
+            return cat?.name;
+          }),
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       const data = response.data;
+      console.log(data);
 
       // Ricostruiamo recipe_ingredients
       const ingredientsToUse = data.recipe_ingredients.map((item, index) => ({
-        id: index,
         name: item.ingredient.name,
         quantity: item.quantity,
       }));
@@ -437,9 +436,9 @@ export default function CreateRecipePage() {
         <section className="form-section ai-text">
           <label>Generate recipe with AI:</label>
           <textarea
-            value={AIDescription}
-            onChange={(e) => setAIDescription(e.target.value)}
             placeholder="Description..."
+            value={aiPrompt}
+            onChange={(e) => setAiPrompt(e.target.value)}
           ></textarea>
           {isGeneratingRecipe && (
             <>

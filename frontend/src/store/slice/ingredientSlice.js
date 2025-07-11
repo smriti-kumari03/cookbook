@@ -5,7 +5,7 @@ export const fetchIngredients = createAsyncThunk(
   "ingredients/fetchAll",
   async () => {
     const res = await api.get("ingredients/?limit=50");
-    return res.data
+    return res.data;
   }
 );
 
