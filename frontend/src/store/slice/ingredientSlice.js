@@ -4,8 +4,8 @@ import api from "../../axios/api";
 export const fetchIngredients = createAsyncThunk(
   "ingredients/fetchAll",
   async () => {
-    const res = await api.get("ingredients/");
-    return res.data
+    const res = await api.get("ingredients/?limit=50");
+    return res.data;
   }
 );
 
