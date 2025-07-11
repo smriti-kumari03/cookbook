@@ -1,4 +1,3 @@
-
 import api from "../axios/api";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
@@ -30,19 +29,20 @@ const CreateCookbookPage = () => {
   };
 
   const generateImageWithAI = async () => {
-    const prompt = `Cover image for a cookbook titled "${formData.title || "a cookbook"}"`;
+    const prompt = `Cover image for a cookbook titled "${
+      formData.title || "a cookbook"
+    }"`;
     setIsGeneratingImage(true);
-  
+
     try {
       const response = await api.post("ai/generate-image/", { prompt });
-  
+
       const data = response.data;
-  
+
       setFormData((prev) => ({
         ...prev,
         image_url: data.image_uri,
       }));
-    
     } catch (error) {
       console.error("Image generation failed:", error);
       setErrorMessage("Image generation failed");
@@ -51,8 +51,8 @@ const CreateCookbookPage = () => {
     }
   };
 
-  const handleSubmit = async (e) => {
-    if (validateCreateCookbookForm()) return;
+  const handleSubmit = async () => {
+    if (!validateCreateCookbookForm()) return;
 
     const payload = {
       title: formData.title,
@@ -65,13 +65,15 @@ const CreateCookbookPage = () => {
 
     try {
       console.log("PAYLOAD to submit:", payload);
-      const result = await dispatch(createCookbook(payload));
+      const result = await dispatch(createCookbook(payload)).unwrap();
+      console.log("Created successfully:", result);
+
       setFormData({
         title: "",
         description: "",
         image_url: "",
       });
-
+      setCreateStatus("success");
       dispatch(fetchPublicCookbooks());
     } catch (err) {
       console.error(err);
