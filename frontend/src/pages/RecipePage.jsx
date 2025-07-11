@@ -7,7 +7,9 @@ import './recipePage.scss'
 import DefaultFood from '../assets/food4.jpg'
 import Texture from '../assets/texture2.avif'
 
+
 export default function RecipePage() {
+    
 
     const { items: recipes, status: recipesStatus } = useSelector(
         (state) => state.recipes

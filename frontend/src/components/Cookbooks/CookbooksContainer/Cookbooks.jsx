@@ -1,5 +1,6 @@
 import './cookbooks.scss'
 import SingleCookbook from '../SingleCookbook/Cookbook'
+import { Link } from 'react-router-dom'
 
 export default function Cookbooks ({cookbooks}) {
     return <>
@@ -12,6 +13,10 @@ export default function Cookbooks ({cookbooks}) {
                 ))
             }
             </div>
+            <div className='plus'>
+            <Link to={''} className='plus-button'>+</Link></div>
+
+            
         </div>
     </>
 }
