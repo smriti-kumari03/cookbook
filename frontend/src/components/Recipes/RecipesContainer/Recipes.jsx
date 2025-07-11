@@ -6,7 +6,7 @@ export default function Recipes ({recipes}) {
         <h2 className='main-title'>Public Recipes</h2>
         <div className='recipe-item'>
         {recipes.map((recipe) => (
-        <SingleRecipe recipe={recipe}/>
+        <SingleRecipe recipe={recipe} key={recipe.id}/>
         ))}
         </div>
     </div>

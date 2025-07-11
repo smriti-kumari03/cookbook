@@ -37,8 +37,10 @@ const PageRoutes = () => {
       <Routes>
         <Route path="/" element={<GeneralLayout />}>
           <Route path='' element={<LandingPage/>}/>
-          <Route path='recipe' element={<RecipePage/>}/>
+          <Route path='recipe/:id' element={<RecipePage/>}/>
+          
           <Route path="/recipes/create" element={<CreateRecipePage />} /> {/* eventually to move into protected routes */}
+          <Route path="*" element={<NotFound />} />
           <Route path="/cookbooks/create" element={<CreateCookbookPage />} /> {/* eventually to move into protected routes */}
 
         </Route>
@@ -57,7 +59,7 @@ const PageRoutes = () => {
             protected pages
             */}
         </Route>
-        <Route path="*" element={<NotFound />} />
+        
       </Routes>
     </BrowserRouter>
   )

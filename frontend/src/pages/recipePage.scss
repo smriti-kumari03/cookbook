@@ -1,3 +1,23 @@
+.not-found{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    
+    .loading{
+        width: 100%;
+        text-align: center;
+        padding: 50px 0px 30px 0px;
+        font-weight: bold;
+        font-size: large;
+        font-family: "Delius Swash Caps", cursive;
+        font-weight: 600;
+        font-style: normal;
+        font-size: x-large;
+    }
+    .not-found-icon{
+        width: 200px;
+    }
+}
 .recipe-title{
     text-align: center;
     width: 100;
