@@ -24,7 +24,7 @@ export default function LandingPage() {
 
   return (
     <div className="paging">
-      <Recipes recipes={recipes} >
+      <Recipes >
         <div>{recipesStatus === "loading" && <p>Loading recipes...</p>}</div>
         </Recipes>
       <Cookbooks cookbooks={cookbooks}>

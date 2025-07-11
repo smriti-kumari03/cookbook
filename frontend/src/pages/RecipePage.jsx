@@ -1,6 +1,4 @@
-import { useDispatch, useSelector } from "react-redux";
-import { fetchPublicRecipes } from "../store/slice/recipeSlice";
-import { fetchPublicCookbooks } from "../store/slice/cookbookSlice";
+
 import { Link } from "react-router-dom";
 import './recipePage.scss'
 import DefaultFood from '../assets/food4.jpg'
@@ -21,7 +19,7 @@ export default function RecipePage() {
     useEffect(() => {
         axios.get(`https://g2-cookbook.propulsion-learn.ch/backend/api/recipes/${id}`)
         .then((response)=>{
-            console.log('npmi data', response);
+            
             
             setRecipe(response.data)
             setLoading(false);
