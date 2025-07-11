@@ -12,18 +12,8 @@
     align-items: center;
     position: fixed;
     z-index: 10;
-    .login{
-        background-color: aliceblue;
-        margin: 5px 15px;
-        border-radius: 25px;
-        padding: 10px 40px;
-        text-decoration: none;
-        font-weight: 700;
-        color: black;
-        border: none;
-        font-size: medium;
-        cursor: pointer;
-    }
+    border-radius: 0px;
+    
     .pre-message{
         color: rgb(9, 9, 9);
         font-size: large;
